@@ -338,7 +338,6 @@ main.wrap{padding-top:18px;padding-bottom:10px}
     </div>
     <div id="minNote" class="minnote hidden"></div>
     <div class="pay"><b>No advance payment required.</b> Pay by cash or UPI only after the work is done and you have checked it. The price you see is the price you pay.</div>
-    <button class="pbtn" id="cartGoBtn" type="button" onclick="openAuth()">Login / Sign up to proceed</button>
   </div>
 </div>
 
@@ -370,7 +369,7 @@ main.wrap{padding-top:18px;padding-bottom:10px}
     <div class="vph"><span>Verified mobile<b id="displayVerifiedPhone"></b></span><button type="button" class="chg" onclick="logout()">Change</button></div>
 
     <div class="two">
-      <div class="f"><label for="custDate">Service date *</label><input type="date" id="custDate" onchange="fillSlots()"></div>
+      <div class="f"><label for="custDate">Service date *</label><input type="date" id="custDate" onchange="fillSlots()" oninput="fillSlots()"></div>
       <div class="f"><label for="custSlot">Arrival time</label>
         <select id="custSlot"></select>
       </div>
@@ -391,7 +390,6 @@ main.wrap{padding-top:18px;padding-bottom:10px}
     </div>
 
     <div class="pay"><b>No advance payment.</b> Pay after service, by cash or UPI. Transparent pricing with no hidden charges.</div>
-    <button class="pbtn wa" type="button" onclick="sendWhatsApp()">Confirm booking via WhatsApp</button>
   </div>
 </div>
 
@@ -634,7 +632,6 @@ window.syncUI = function () {
   var low = n > 0 && tot < MIN_ORDER;
   $('minNote').classList.toggle('hidden', !low);
   if (low) $('minNote').textContent = 'Minimum booking value is ' + fmt(MIN_ORDER) + '. Add ' + fmt(MIN_ORDER - tot) + ' more to place your booking.';
-  $('cartGoBtn').classList.toggle('off', low);
   renderBar(n, tot);
 };
 
@@ -855,7 +852,13 @@ function slotsFor(d) {
   return SLOTS.filter(function (x) { return x[1] >= cut; });
 }
 window.fillSlots = function () {
-  var d = $('custDate').value, sel = $('custSlot'), prev = sel.value, list = slotsFor(d);
+  var di = $('custDate'), t0 = today();
+  di.min = t0;
+  if (!di.value || di.value < t0) {
+    if (di.value) toast('Past dates are not allowed. Please choose today or a later date.');
+    di.value = slotsFor(t0).length ? t0 : tomorrow();
+  }
+  var d = di.value, sel = $('custSlot'), prev = sel.value, list = slotsFor(d);
   if (!list.length) {
     sel.innerHTML = '<option value="">No slots left today</option>';
     $('slotMsg').textContent = 'No slots left today (we need at least 3 hours). Please pick tomorrow or later.';
