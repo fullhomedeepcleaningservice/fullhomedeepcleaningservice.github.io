@@ -134,7 +134,7 @@ svg{flex:none}
       <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Free Rework Support</li>
     </ul>
     <div class="hmeta">
-      <span>Earliest slot: <b>Tomorrow, 8:00 AM</b></span>
+      <span>Earliest slot: <b id="earliestSlot">Tomorrow, 08:00 AM</b></span>
       <span>Serving: <b>Nanakramguda, Narsingi, Kokapet, Tellapur, Financial District</b></span>
     </div>
     <div class="hcta">
@@ -176,7 +176,7 @@ main.wrap{padding-top:18px;padding-bottom:10px}
     <h2>Full home deep cleaning</h2>
     <p class="lead">Fixed price for the whole flat. Tap a card to see what is included and what is not.</p>
     <div class="grid" id="homeGrid"></div>
-    <div class="note"><b>Sofa pricing, made clear:</b> furnished packages include dry vacuuming of sofas. Wet foam shampooing is extra at <b>₹149 per seat</b> (add-on below), or choose the <b>Living Room &amp; Sofa</b> package at ₹699 for the full living room plus one sofa set.</div>
+    <div class="note"><b>Sofa pricing, made clear:</b> furnished packages include dry vacuuming of sofas. Wet foam shampooing is extra at <b>₹149 per seat</b> (add-on below), or choose the <b>Living Room &amp; Sofa</b> package at ₹1,199 for the full living room plus one sofa set.</div>
   </section>
 
 <style>
@@ -242,79 +242,64 @@ main.wrap{padding-top:18px;padding-bottom:10px}
 </style>
   <section class="sec">
     <h2>How booking works</h2>
-    <p class="lead">No login, no OTP and no advance payment.</p>
+    <p class="lead">Quick mobile login, no advance payment. Minimum booking value ₹1,199.</p>
     <div class="steps">
       <div class="stp"><b class="n">1</b><div><h3>Pick your services</h3><p>Choose a package, villa size or single services. Prices are shown upfront.</p></div></div>
-      <div class="stp"><b class="n">2</b><div><h3>Add address &amp; time</h3><p>Enter your flat details, pin your location on the map and choose a slot.</p></div></div>
+      <div class="stp"><b class="n">2</b><div><h3>Login &amp; add address</h3><p>Verify your mobile number, enter your flat details, pin your location and choose a slot.</p></div></div>
       <div class="stp"><b class="n">3</b><div><h3>Confirm on WhatsApp</h3><p>Your booking details are filled in for you. Tap Send, and pay after the work is done.</p></div></div>
     </div>
   </section>
 
 <style>
-.about{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;grid-template-columns:1fr;text-align:center}
-@media(min-width:720px){.about{grid-template-columns:auto 1fr;text-align:left;align-items:center}}
-.owner{width:116px;height:116px;border-radius:50%;margin:0 auto;border:4px solid var(--brand);background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:34px;font-weight:800;color:var(--brand)}
+.about{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(17,24,39,.04)}
+.atop{display:grid;gap:12px;grid-template-columns:1fr;text-align:center}
+@media(min-width:720px){.atop{grid-template-columns:auto 1fr;text-align:left;align-items:center;gap:18px}}
+.owner{width:112px;height:112px;border-radius:50%;margin:0 auto;border:4px solid var(--brand);background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:34px;font-weight:800;color:var(--brand)}
 .owner img{width:100%;height:100%;object-fit:cover;object-position:top}
 .about .k{font-size:12px;font-weight:800;color:var(--brand)}
 .about h2{margin:2px 0 0;font-size:20px}
 .about .role{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:700}
-.about p.d{margin:0 0 12px;font-size:14px;color:#374151}
-.cinfo{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;text-align:left;display:grid;gap:4px}
-.cinfo a{color:var(--brand);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.cbtns a{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;text-decoration:none;font-size:14px}
-.cb1{background:var(--ink);color:#fff}
-.udyam{display:flex;align-items:center;gap:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin-bottom:10px;text-align:left}
-.udyam svg{color:#c2410c}
-.udyam b{display:block;font-size:13.5px;color:#7c2d12}
-.udyam span{font-size:12.5px;color:#9a3412;overflow-wrap:anywhere}.cb2{background:var(--wa);color:#fff}
+.about p.d{margin:0;font-size:14px;color:#374151}
+.info{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.info div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px}
+.info div:first-child{border-top:0}
+.info dt{color:var(--mut);font-weight:700}
+.info dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.info dd a{color:var(--brand);text-decoration:none;font-weight:700}
+.info dd small{display:block;font-size:12px;color:var(--wa);font-weight:700}
+.afoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:12px;font-size:12.5px;color:var(--mut)}
+.flinks{display:flex;gap:14px}
+.flinks button{background:none;border:0;padding:0;color:var(--brand);font-weight:700;font-size:13px;min-height:40px}
+@media(max-width:600px){.afoot{justify-content:center;text-align:center}}
 </style>
-  <section class="sec" id="aboutSection">
+  <footer class="sec" id="aboutSection">
     <div class="about">
-      <div class="owner"><img src="https://fullhomedeepcleaningservice.github.io/owner.jpg" alt="Hafizur Rahman Mazumder, owner" loading="lazy" onerror="this.parentNode.textContent='HR'"></div>
-      <div>
-        <span class="k">About us</span>
-        <h2>Hafizur Rahman Mazumder</h2>
-        <p class="role">Founder &amp; Owner, Full Home Deep Cleaning Service</p>
-        <p class="d">We deep clean homes across Hyderabad seven days a week, using rotary floor scrubbers, high-suction vacuums and eco-safe cleaning agents. Honest pricing, careful work, and you pay only after the service.</p>
-        <div class="udyam">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 4.5-3 8.3-7 9-4-.7-7-4.5-7-9V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-          <div><b>Udyam Registered MSME, Govt. of India</b><span>Udyam Reg. No.: UDYAM-TS-09-0299602</span></div>
-        </div>
-        <div class="cinfo">
-          <span><b>Location:</b> Nanakramguda, Financial District, Hyderabad</span>
-          <span><b>Phone:</b> <a href="tel:+919908093964">+91 99080 93964</a></span>
-          <span><b>Email:</b> <a href="mailto:kayasuddinmazumder@gmail.com">kayasuddinmazumder@gmail.com</a></span>
-        </div>
-        <div class="cbtns">
-          <a class="cb1" href="tel:+919908093964">Call Now</a>
-          <a class="cb2" href="https://wa.me/919908093964?text=Hello%20Full%20Home%20Deep%20Cleaning%20Service" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="atop">
+        <div class="owner"><img src="https://fullhomedeepcleaningservice.github.io/owner.jpg" alt="Hafizur Rahman Mazumder, owner" loading="lazy" onerror="this.parentNode.textContent='HR'"></div>
+        <div>
+          <span class="k">About us</span>
+          <h2>Hafizur Rahman Mazumder</h2>
+          <p class="role">Founder &amp; Owner, Full Home Deep Cleaning Service</p>
+          <p class="d">We deep clean homes across Hyderabad seven days a week, using rotary floor scrubbers, high-suction vacuums and eco-safe cleaning agents. Honest pricing, careful work, and you pay only after the service.</p>
         </div>
       </div>
+      <dl class="info">
+        <div><dt>Location</dt><dd>Nanakramguda, Financial District, Hyderabad</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+919908093964">+91 99080 93964</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:kayasuddinmazumder@gmail.com">kayasuddinmazumder@gmail.com</a></dd></div>
+        <div><dt>Udyam Reg. No.</dt><dd>UDYAM-TS-09-0299602<small>MSME registered, Govt. of India</small></dd></div>
+        <div><dt>Payment</dt><dd>No advance payment · Pay after service · Transparent pricing, no hidden charges</dd></div>
+      </dl>
+      <div class="afoot">
+        <span>© 2026 Full Home Deep Cleaning Service</span>
+        <span class="flinks">
+          <button type="button" onclick="openM('privacyModal')">Privacy Policy</button>
+          <button type="button" onclick="openM('termsModal')">Terms &amp; Conditions</button>
+        </span>
+      </div>
     </div>
-  </section>
+  </footer>
 </main>
-
-<style>
-footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 24px;text-align:center}
-.fnote{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;background:#ecfdf3;border:1px solid #bbf0cf;color:#14532d;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;margin-bottom:12px}
-footer p{margin:2px 0;font-size:12.5px;color:var(--mut)}
-footer .c{font-weight:800;color:var(--ink)}
-.flinks{display:flex;justify-content:center;gap:14px;margin-top:10px}
-.flinks button{background:none;border:0;color:var(--brand);font-weight:700;font-size:13px;min-height:40px}
-</style>
-<footer>
-  <div class="wrap">
-    <div class="fnote"><span>No advance payment</span><span>Pay after service</span><span>Transparent pricing, no hidden charges</span></div>
-    <p class="c">© 2026 Full Home Deep Cleaning Service</p>
-    <p>Nanakramguda, Financial District, Hyderabad · +91 99080 93964</p>
-    <p>Udyam Registered MSME · UDYAM-TS-09-0299602</p>
-    <div class="flinks">
-      <button type="button" onclick="openM('privacyModal')">Privacy Policy</button>
-      <button type="button" onclick="openM('termsModal')">Terms &amp; Conditions</button>
-    </div>
-  </div>
-</footer>
 </div>
 
 <!-- ===== Screen 2: Cart ===== -->
@@ -338,6 +323,8 @@ footer .c{font-weight:800;color:var(--ink)}
 .pay{background:#ecfdf3;border:1px solid #bbf0cf;color:#14532d;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
 .pbtn{width:100%;height:52px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;margin-top:14px}
 .pbtn.wa{background:var(--wa)}
+.pbtn.off,.bmain.off{background:#9ca3af}
+.minnote{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;margin-top:12px}
 </style>
 <div id="cartScreen" class="scr hidden">
   <div class="shead"><div class="wrap"><button class="back" type="button" onclick="showScreen('catalogScreen')" aria-label="Back">←</button><h2>Your cart</h2></div></div>
@@ -349,8 +336,9 @@ footer .c{font-weight:800;color:var(--ink)}
       <div><span>Taxes &amp; extra charges</span><span class="green">None</span></div>
       <div class="tot"><span>Total (pay after service)</span><span id="billFinalAmount">₹0</span></div>
     </div>
+    <div id="minNote" class="minnote hidden"></div>
     <div class="pay"><b>No advance payment required.</b> Pay by cash or UPI only after the work is done and you have checked it. The price you see is the price you pay.</div>
-    <button class="pbtn" type="button" onclick="goAddress()">Continue to address &amp; schedule</button>
+    <button class="pbtn" id="cartGoBtn" type="button" onclick="openAuth()">Login / Sign up to proceed</button>
   </div>
 </div>
 
@@ -369,6 +357,9 @@ footer .c{font-weight:800;color:var(--ink)}
 .pinb{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--brand);background:var(--soft);color:var(--brand);font-weight:800;font-size:13px}
 .pinok{display:flex;align-items:center;gap:6px;background:#ecfdf3;border:1px solid #bbf0cf;color:#14532d;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
 .hint{font-size:12px;color:var(--mut);margin-top:4px}
+.vph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;background:#ecfdf3;border:1px solid #bbf0cf;border-radius:12px;padding:8px 12px;font-size:12px;color:#14532d}
+.vph b{display:block;font-size:15px;color:var(--ink)}
+.slotmsg{font-size:12px;color:var(--warn);margin-top:4px}
 </style>
 <div id="addressScreen" class="scr hidden">
   <div class="shead"><div class="wrap"><button class="back" type="button" onclick="showScreen('cartScreen')" aria-label="Back">←</button><h2>Service address &amp; schedule</h2></div></div>
@@ -376,16 +367,15 @@ footer .c{font-weight:800;color:var(--ink)}
     <div class="sum"><span id="addrItemsText">0 items · Pay after service</span><b id="addressBillTotal">₹0</b></div>
 
     <div class="f"><label for="custName">Full name *</label><input type="text" id="custName" autocomplete="name" placeholder="Enter your full name"></div>
-    <div class="f"><label for="custPhone">Mobile number *</label><input type="tel" id="custPhone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"></div>
+    <div class="vph"><span>Verified mobile<b id="displayVerifiedPhone"></b></span><button type="button" class="chg" onclick="logout()">Change</button></div>
 
     <div class="two">
-      <div class="f"><label for="custDate">Service date *</label><input type="date" id="custDate"></div>
+      <div class="f"><label for="custDate">Service date *</label><input type="date" id="custDate" onchange="fillSlots()"></div>
       <div class="f"><label for="custSlot">Arrival time</label>
-        <select id="custSlot">
-          <option value="08:00 AM">08:00 AM</option><option value="09:00 AM" selected>09:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="02:00 PM">02:00 PM</option><option value="04:00 PM">04:00 PM</option>
-        </select>
+        <select id="custSlot"></select>
       </div>
     </div>
+    <p class="slotmsg" id="slotMsg">For same-day booking, slots start at least 3 hours from now.</p>
 
     <div class="f"><label for="custApt">Apartment / society name *</label><input type="text" id="custApt" placeholder="e.g. Aparna CyberOn / My Home Vihanga"></div>
     <div class="two">
@@ -491,7 +481,7 @@ footer .c{font-weight:800;color:var(--ink)}
     <div class="ph"><h3>Privacy Policy</h3><button class="x" type="button" onclick="closeM('privacyModal')" aria-label="Close">✕</button></div>
     <div class="pb legal">
       <p><b>Effective date:</b> December 2026</p>
-      <p>At <b>Full Home Deep Cleaning Service</b> (owned by Hafizur Rahman Mazumder, Hyderabad; Udyam Reg. No. UDYAM-TS-09-0299602), we respect your privacy.</p>
+      <p>At <b>Full Home Deep Cleaning Service</b> (owned by Hafizur Rahman Mazumder, Hyderabad), we respect your privacy.</p>
       <p><b>1. Information we collect:</b> When you call us, message us on WhatsApp or book a service, we only collect the details you give us, such as your name, phone number, address, map location and service needs.</p>
       <p><b>2. How we use it:</b> Your details are used only to give quotes, schedule appointments and complete the cleaning at your home. We do not sell or share your personal details with third parties.</p>
       <p><b>3. WhatsApp bookings:</b> When you confirm a booking, your details are placed into a WhatsApp message that you send to us yourself. Nothing is sent until you tap Send in WhatsApp.</p>
@@ -508,13 +498,27 @@ footer .c{font-weight:800;color:var(--ink)}
     <div class="pb legal">
       <p><b>1. Service scope:</b> Each package covers the items listed under "What's included" on its details page, as confirmed on WhatsApp or phone before work starts.</p>
       <p><b>2. Not included:</b> Items listed under "Not included / paid add-ons" (for example chimney inside cleaning, inside of fridge or microwave) are charged separately and quoted before work starts. Permanent paint marks, hard cement stains, rust, old sticker or gum marks and structural damage are excluded.</p>
-      <p><b>3. Pricing &amp; payment:</b> Prices shown on this website are final for the listed scope. No advance payment is required. Payment by cash or UPI is made after the work is completed and checked by you.</p>
+      <p><b>3. Pricing &amp; payment:</b> Prices shown on this website are final for the listed scope. The minimum booking value is ₹1,199. No advance payment is required. Payment by cash or UPI is made after the work is completed and checked by you.</p>
       <p><b>4. Free rework:</b> If any area within the booked scope is missed, tell us within 24 hours of the service and we will re-clean it free of charge.</p>
       <p><b>5. Water &amp; electricity:</b> Please keep water and electricity supply available during the cleaning.</p>
       <p><b>6. Rescheduling &amp; cancellation:</b> Please inform us at least 2 hours in advance to reschedule or cancel a confirmed booking.</p>
       <p><b>7. Valuables:</b> Please keep cash, jewellery and other valuables safely locked before our team arrives.</p>
     </div>
     <div class="pf"><button type="button" onclick="closeM('termsModal')">Close</button></div>
+  </div>
+</div>
+
+<div id="phoneAuthModal" class="mb hidden" onclick="if(event.target===this)closeAuth()">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="ph"><h3 id="authTitle">Login with your mobile number</h3><button class="x" type="button" onclick="closeAuth()" aria-label="Close">✕</button></div>
+    <div class="pb">
+      <div class="f" style="margin:0"><label for="sheetPhoneInput">Mobile number</label><input type="tel" id="sheetPhoneInput" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel"></div>
+      <div id="sheetOtpBlock" class="hidden" style="display:grid;gap:10px">
+        <div class="pay" style="margin:0;text-align:center">Your code: <b id="sheetCodeDisplay" style="font-size:20px;letter-spacing:3px">----</b></div>
+        <div class="f" style="margin:0"><label for="sheetOtpInput">Enter 4-digit code</label><input type="tel" id="sheetOtpInput" inputmode="numeric" maxlength="4" placeholder="• • • •" style="text-align:center;font-weight:800;letter-spacing:6px"></div>
+      </div>
+    </div>
+    <div class="pf"><button type="button" id="sheetContinueBtn" onclick="stepAuth()">Continue</button></div>
   </div>
 </div>
 
@@ -537,7 +541,7 @@ window.services = {
   'villa_deep': { name: 'Independent Villa Deep Cleaning', price: 7500, rate: 5, sqFt: 1500, minSq: 500, sub: 'Multi-floor independent house / duplex villa', cat: 'villa', fur: true, img: '1613977257363-707ba9348227', count: 0 },
   'kitchen': { name: 'Kitchen Deep Clean', price: 1499, unit: 'per kitchen', sub: 'Chimney outer & filters, stove, sink & tile degreasing', cat: 'single', img: '1556911220-e15b29be8c8f', count: 0 },
   'bathroom': { name: 'Bathroom Deep Clean', price: 399, unit: 'per bathroom', uw: 'bathroom', uws: 'bathrooms', q: true, max: 8, sub: 'Tile descaling & commode deep wash', cat: 'single', img: '1585421514284-efb74c2b69ba', count: 0 },
-  'living': { name: 'Living Room & Sofa', price: 699, unit: 'full package', sub: 'Full living room clean + 1 sofa set shampoo (up to 5 seats)', cat: 'single', img: '1555041469-a586c61ea9bc', count: 0 },
+  'living': { name: 'Living Room & Sofa', price: 1199, unit: 'full package', sub: 'Full living room clean + 1 sofa set shampoo (up to 5 seats)', cat: 'single', img: '1555041469-a586c61ea9bc', count: 0 },
   'window': { name: 'Window Glass & Grill', price: 199, unit: 'per window', uw: 'window', uws: 'windows', q: true, max: 20, sub: 'Both-side glass, tracks, mesh & grill', cat: 'single', img: '1600585154526-990dced4db0d', count: 0 },
   'addon_ceiling': { name: 'Ceiling dusting & cobweb cleaning', price: 199, unit: 'flat rate', sub: 'Wall-to-wall ceiling, corners & fan tops', cat: 'addon', img: '1513694203232-719a280e022f', count: 0 },
   'addon_sofa': { name: 'Sofa wet shampooing', price: 149, unit: 'per seat', uw: 'seat', uws: 'seats', q: true, max: 15, sub: 'Foam shampoo & stain extraction, priced per seat', cat: 'addon', img: '1555041469-a586c61ea9bc', count: 0 },
@@ -556,7 +560,7 @@ function $(id) { return document.getElementById(id); }
 
 function toast(msg) {
   var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
-  clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.add('hidden'); }, 3200);
+  clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.add('hidden'); }, msg.length > 80 ? 6000 : 3200);
 }
 window.toast = toast;
 
@@ -627,6 +631,10 @@ window.syncUI = function () {
   $('billFinalAmount').textContent = fmt(tot);
   $('addressBillTotal').textContent = fmt(tot);
   $('addrItemsText').textContent = n + (n === 1 ? ' item' : ' items') + ' · Pay after service';
+  var low = n > 0 && tot < MIN_ORDER;
+  $('minNote').classList.toggle('hidden', !low);
+  if (low) $('minNote').textContent = 'Minimum booking value is ' + fmt(MIN_ORDER) + '. Add ' + fmt(MIN_ORDER - tot) + ' more to place your booking.';
+  $('cartGoBtn').classList.toggle('off', low);
   renderBar(n, tot);
 };
 
@@ -643,10 +651,11 @@ function renderBar(n, tot) {
       h = '<a class="wide call" href="tel:+919908093964">' + PH + 'Call Now</a>' +
           '<a class="wide wa" href="' + WA_HELLO + '" target="_blank" rel="noopener">' + WA + 'WhatsApp</a>';
     } else {
-      h = icons + '<button type="button" class="bmain" onclick="openCart()"><span class="t">' + fmt(tot) + '<small>' + n + (n === 1 ? ' item' : ' items') + ' selected</small></span><span>View cart →</span></button>';
+      h = icons + '<button type="button" class="bmain" onclick="openCart()"><span class="t">' + fmt(tot) + '<small>' + (tot < MIN_ORDER ? 'Min. order ' + fmt(MIN_ORDER) : n + (n === 1 ? ' item' : ' items') + ' selected') + '</small></span><span>View cart →</span></button>';
     }
   } else if (cur === 'cartScreen') {
-    h = icons + '<button type="button" class="bmain" onclick="goAddress()"><span class="t">' + fmt(tot) + '<small>Pay after service</small></span><span>Continue →</span></button>';
+    var low = tot < MIN_ORDER;
+    h = icons + '<button type="button" class="bmain' + (low ? ' off' : '') + '" onclick="openAuth()"><span class="t">' + fmt(tot) + '<small>' + (low ? 'Add ' + fmt(MIN_ORDER - tot) + ' more' : 'Pay after service') + '</small></span><span>' + (low ? 'Min. ' + fmt(MIN_ORDER) : (window.isAuth ? 'Continue →' : 'Login to continue →')) + '</span></button>';
   } else {
     h = icons + '<button type="button" class="bmain wa" onclick="sendWhatsApp()">Confirm on WhatsApp</button>';
   }
@@ -683,7 +692,10 @@ window.updateVilla = function (val) {
 window.fixVilla = function () { var i = $('villaSq'); i.value = S.villa_deep.sqFt; window.updateVilla(i.value); };
 window.stepVilla = function (d) { var i = $('villaSq'); i.value = Math.max(500, Math.min(20000, (parseInt(i.value, 10) || 500) + d)); window.updateVilla(i.value); };
 
-window.goAbout = function () { window.showScreen('catalogScreen'); setTimeout(function () { $('aboutSection').scrollIntoView({ behavior: 'smooth' }); }, 30); };
+window.goAbout = function () {
+  window.showScreen('catalogScreen');
+  setTimeout(function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); }, 30);
+};
 
 window.showScreen = function (id) {
   ['catalogScreen', 'cartScreen', 'addressScreen'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
@@ -780,14 +792,94 @@ window.closeDetails = function () { closeM('detailsModalBackdrop'); };
 window.openM = function (id) { $(id).classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
 window.closeM = function (id) { $(id).classList.add('hidden'); document.body.style.overflow = ''; };
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') ['detailsModalBackdrop', 'pinMapModal', 'privacyModal', 'termsModal'].forEach(function (m) { if (!$(m).classList.contains('hidden')) closeM(m); });
+  if (e.key === 'Escape') ['detailsModalBackdrop', 'pinMapModal', 'privacyModal', 'termsModal', 'phoneAuthModal'].forEach(function (m) { if (!$(m).classList.contains('hidden')) closeM(m); });
 });
 
 // Checkout: no login / OTP. Cart -> Address -> WhatsApp
+// Minimum order value
+var MIN_ORDER = 1199;
+function belowMin() { return window.getTotal() < MIN_ORDER; }
+function minMsg() { return 'Minimum booking is ' + fmt(MIN_ORDER) + '. Please add ' + fmt(MIN_ORDER - window.getTotal()) + ' more to continue.'; }
+
+// Daily booking limit: max 5 bookings per mobile number per day (saved on this phone/browser)
+var DAILY_LIMIT = 5, LKEY = 'fhdc_daily_bookings';
+function readLog() { try { return JSON.parse(localStorage.getItem(LKEY)) || {}; } catch (e) { return {}; } }
+function bookedToday(ph) { var l = readLog(); return (l[ph] && l[ph][today()]) || 0; }
+function addBooking(ph) {
+  var l = readLog(), t = today(), keep = {};
+  keep[t] = ((l[ph] && l[ph][t]) || 0) + 1; l[ph] = keep;           // old days are dropped
+  try { localStorage.setItem(LKEY, JSON.stringify(l)); } catch (e) {}
+}
+var LIMIT_MSG = 'Daily limit reached: only 5 bookings are allowed from one mobile number per day. Please try again tomorrow or call +91 99080 93964.';
+
+// Login / OTP (restored)
+window.authOtp = ''; window.isAuth = false; window.userPhone = '';
+window.openAuth = function () {
+  if (!lines().length) { toast('Please add at least 1 service first.'); return; }
+  if (belowMin()) { toast(minMsg()); return; }
+  if (window.isAuth) { window.goAddress(); return; }
+  $('sheetOtpBlock').classList.add('hidden');
+  $('sheetOtpInput').value = '';
+  $('sheetContinueBtn').textContent = 'Continue';
+  openM('phoneAuthModal');
+  setTimeout(function () { $('sheetPhoneInput').focus(); }, 100);
+};
+window.closeAuth = function () { closeM('phoneAuthModal'); };
+window.stepAuth = function () {
+  var ph = $('sheetPhoneInput').value.replace(/\D/g, '');
+  if (!/^[6-9]\d{9}$/.test(ph)) { toast('Enter a valid 10-digit mobile number.'); $('sheetPhoneInput').focus(); return; }
+  var box = $('sheetOtpBlock');
+  if (box.classList.contains('hidden') || ph !== window.userPhone) {
+    window.userPhone = ph;
+    window.authOtp = String(Math.floor(1000 + Math.random() * 9000));
+    $('sheetCodeDisplay').textContent = window.authOtp;
+    box.classList.remove('hidden');
+    $('sheetContinueBtn').textContent = 'Verify & Proceed';
+    $('sheetOtpInput').focus();
+    return;
+  }
+  if ($('sheetOtpInput').value.trim() === window.authOtp) {
+    if (bookedToday(window.userPhone) >= DAILY_LIMIT) { window.closeAuth(); toast(LIMIT_MSG); return; }
+    window.isAuth = true; window.closeAuth(); window.goAddress();
+  } else { toast('Incorrect 4-digit code.'); }
+};
+window.logout = function () { window.isAuth = false; window.userPhone = ''; $('sheetPhoneInput').value = ''; window.showScreen('cartScreen'); window.openAuth(); };
+
+// Time slots: same-day slots only 3+ hours from now
+var SLOTS = [['08:00 AM', 8], ['09:00 AM', 9], ['10:00 AM', 10], ['11:00 AM', 11], ['12:00 PM', 12], ['02:00 PM', 14], ['04:00 PM', 16]];
+var GAP_HOURS = 3;
+function today() { return ymd(new Date()); }
+function slotsFor(d) {
+  if (d !== today()) return SLOTS;
+  var n = new Date(), cut = n.getHours() + n.getMinutes() / 60 + GAP_HOURS;
+  return SLOTS.filter(function (x) { return x[1] >= cut; });
+}
+window.fillSlots = function () {
+  var d = $('custDate').value, sel = $('custSlot'), prev = sel.value, list = slotsFor(d);
+  if (!list.length) {
+    sel.innerHTML = '<option value="">No slots left today</option>';
+    $('slotMsg').textContent = 'No slots left today (we need at least 3 hours). Please pick tomorrow or later.';
+    return;
+  }
+  sel.innerHTML = list.map(function (x) { return '<option value="' + x[0] + '">' + x[0] + '</option>'; }).join('');
+  if (list.some(function (x) { return x[0] === prev; })) sel.value = prev;
+  $('slotMsg').textContent = d === today() ? 'Same-day booking: slots start at least 3 hours from now.' : '';
+};
+function updateEarliest() {
+  var t = slotsFor(today());
+  $('earliestSlot').textContent = t.length ? 'Today, ' + t[0][0] : 'Tomorrow, ' + SLOTS[0][0];
+}
+setInterval(updateEarliest, 60000);
+
 window.goAddress = function () {
   if (!lines().length) { window.showScreen('catalogScreen'); return; }
-  var dp = $('custDate'), t = tomorrow();
-  dp.min = t; if (!dp.value || dp.value < t) dp.value = t;
+  if (belowMin()) { toast(minMsg()); window.showScreen('cartScreen'); return; }
+  if (!window.isAuth) { window.openAuth(); return; }
+  var dp = $('custDate'), t = today();
+  dp.min = t;
+  if (!dp.value || dp.value < t) dp.value = slotsFor(t).length ? t : tomorrow();
+  $('displayVerifiedPhone').textContent = '+91 ' + window.userPhone;
+  window.fillSlots();
   window.showScreen('addressScreen');
 };
 
@@ -857,12 +949,17 @@ document.addEventListener('input', function (e) { if (e.target.classList) e.targ
 
 window.sendWhatsApp = function () {
   var v = function (id) { return $(id).value.trim(); };
-  var name = v('custName'), phone = v('custPhone').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''),
+  var name = v('custName'), phone = window.userPhone,
       date = v('custDate'), slot = v('custSlot'), apt = v('custApt'), block = v('custBlock'), door = v('custDoor'), addr = v('custAddr');
   if (!lines().length) { toast('Your cart is empty.'); window.showScreen('catalogScreen'); return; }
   if (!name) return bad('custName', 'Please enter your full name.');
-  if (!/^[6-9]\d{9}$/.test(phone)) return bad('custPhone', 'Please enter a valid 10-digit mobile number.');
-  if (!date || date < tomorrow()) return bad('custDate', 'Please choose a date from tomorrow onwards.');
+  if (belowMin()) { toast(minMsg()); window.showScreen('cartScreen'); return; }
+  if (!window.isAuth || !phone) { window.openAuth(); return; }
+  if (bookedToday(phone) >= DAILY_LIMIT) { toast(LIMIT_MSG); return; }
+  if (!date || date < today()) return bad('custDate', 'Please choose today or a later date.');
+  window.fillSlots();
+  if (!slotsFor(date).some(function (x) { return x[0] === $('custSlot').value; })) return bad('custDate', 'This time is no longer available. Please choose another slot or date.');
+  slot = $('custSlot').value;
   if (!apt) return bad('custApt', 'Please enter your apartment / society name.');
   if (!door) return bad('custDoor', 'Please enter your flat / door number.');
   if (!window.pinned && !addr) return bad('custAddr', 'Please pin your location or enter your area / landmark.');
@@ -882,6 +979,7 @@ window.sendWhatsApp = function () {
     '🚪 *Flat / Door No.:* ' + door + '\n' +
     (window.pinned ? '📍 *Pinned location:* ' + mapsLink() + '\n' : '') +
     (addr ? '🗺️ *Area / Landmark:* ' + addr : '');
+  addBooking(phone);
   openLink('https://wa.me/' + BIZ + '?text=' + encodeURIComponent(msg));
   toast('Opening WhatsApp… tap Send to confirm your booking.');
 };
@@ -890,6 +988,7 @@ window.sendWhatsApp = function () {
 renderCards();
 window.updateVilla($('villaSq').value);
 window.syncUI();
+updateEarliest();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
