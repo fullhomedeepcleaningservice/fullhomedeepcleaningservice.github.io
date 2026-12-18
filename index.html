@@ -843,7 +843,9 @@ window.stepAuth = function () {
 window.logout = function () { window.isAuth = false; window.userPhone = ''; $('sheetPhoneInput').value = ''; window.showScreen('cartScreen'); window.openAuth(); };
 
 // Time slots: same-day slots only 3+ hours from now
-var SLOTS = [['08:00 AM', 8], ['09:00 AM', 9], ['10:00 AM', 10], ['11:00 AM', 11], ['12:00 PM', 12], ['02:00 PM', 14], ['04:00 PM', 16]];
+// Hourly arrival slots from 8 AM to 8 PM
+var SLOTS = [];
+for (var hh = 8; hh <= 20; hh++) SLOTS.push([pad(hh % 12 || 12) + ':00 ' + (hh < 12 ? 'AM' : 'PM'), hh]);
 var GAP_HOURS = 3;
 function today() { return ymd(new Date()); }
 function slotsFor(d) {
