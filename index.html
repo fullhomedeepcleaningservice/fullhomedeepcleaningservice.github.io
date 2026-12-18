@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><!-- Google Tag Manager -->
+<head>
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-NZ5RSR79');</script>
 <!-- End Google Tag Manager -->
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Full Home Deep Cleaning Service</title>
+<meta name="claude:search" content="A mobile-first booking page for a home deep cleaning service. Visitors pick flat packages, a villa calculator, single-room services and add-ons, then fill an address and time form that sends the booking as a WhatsApp message. Purple and white cards with a sticky call and WhatsApp bar, like a cleaning or home-services booking app.">
+<meta name="description" content="Home deep cleaning in Nanakramguda, Financial District, Narsingi, Kokapet and nearby Hyderabad areas. 1 to 4 BHK flats, villas, kitchens, bathrooms and sofas. Transparent prices, pay after service.">
+<meta name="theme-color" content="#5c3cd6">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 
 <!-- Google tag (gtag.js) -->
@@ -19,10 +22,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  gtag('config', 'G-5T9SL62CDD');gtag('config', 'AW-18516875102');
-
-</script><script type="application/ld+json">
+  gtag('config', 'G-5T9SL62CDD');
+  gtag('config', 'AW-18516875102');
+</script>
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "HouseKeepingService",
@@ -30,14 +33,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "founder": {
     "@type": "Person",
     "name": "Hafizur Rahman Mazumder",
-    "image": "https://fullhomedeepcleaningservice.github.io/owner.png"
+    "image": "https://fullhomedeepcleaningservice.github.io/owner.jpg"
   },
   "url": "https://fullhomedeepcleaningservice.github.io/",
   "logo": "https://fullhomedeepcleaningservice.github.io/logo.jpg",
   "image": "https://fullhomedeepcleaningservice.github.io/logo.jpg",
   "telephone": "+919908093964",
   "email": "kayasuddinmazumder@gmail.com",
-  "description": "24/7 Residential and commercial deep cleaning services across all of Hyderabad including 1 BHK to 6 BHK flats, villas, modular kitchens, bathrooms, balconies, windows, and sofa cleaning.",
+  "description": "Residential deep cleaning across Hyderabad: 1 BHK to 4 BHK flats, independent villas, modular kitchens, bathrooms, balconies, windows and sofa cleaning. Transparent pricing, pay after service.",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Nanakramguda, Hyderabad",
@@ -46,952 +49,849 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "addressCountry": "IN"
   },
   "areaServed": [
-    {
-      "@type": "City",
-      "name": "Hyderabad"
-    },
-    "Nanakramguda",
-    "Narsingi",
-    "Kokapet",
-    "Tellapur",
-    "Osman Nagar",
-    "Financial District",
-    "Alkapur Township"
+    { "@type": "City", "name": "Hyderabad" },
+    "Nanakramguda", "Narsingi", "Kokapet", "Tellapur", "Osman Nagar", "Financial District", "Alkapur Township"
   ],
   "priceRange": "₹₹",
-  "paymentAccepted": "Cash",
-  "openingHours": "Mo-Su 00:00-23:59"
+  "paymentAccepted": "Cash, UPI",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Udyam Registration Number",
+    "value": "UDYAM-TS-09-0299602"
+  },
+  "openingHours": "Mo-Su 08:00-20:00"
 }
 </script>
-
-
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-window.services = {
-  '1bhk_unf': { name: '1 BHK Unfurnished', price: 2499, sub: '1 Hall, 1 Kitchen, 1 Bath, 1 Balcony (Empty)', fur: false, count: 0 },
-  '1bhk_fur': { name: '1 BHK Furnished', price: 3299, sub: '1 Hall, 1 Kitchen, 1 Bath, 1 Balcony (Furnished)', fur: true, count: 0 },
-  '2bhk_unf': { name: '2 BHK Unfurnished', price: 3299, sub: '2 Beds, 1 Hall, Kitchen, 2 Baths, 2 Balconies (Empty)', fur: false, count: 0 },
-  '2bhk_fur': { name: '2 BHK Furnished', price: 4499, sub: '2 Beds, Hall, Kitchen, 2 Baths, 2 Balconies (Furnished)', fur: true, count: 0 },
-  '3bhk_unf': { name: '3 BHK Unfurnished', price: 4499, sub: '3 Beds, 1 Hall, Kitchen, 3 Baths, 3 Balconies (Empty)', fur: false, count: 0 },
-  '3bhk_fur': { name: '3 BHK Furnished', price: 5499, sub: '3 Beds, Hall, Kitchen, 3 Baths, 3 Balconies (Furnished)', fur: true, count: 0 },
-  '4bhk_unf': { name: '4 BHK Unfurnished', price: 5999, sub: '4 Beds, Hall, Kitchen, 4 Baths, 4 Balconies (Empty)', fur: false, count: 0 },
-  '4bhk_fur': { name: '4 BHK Furnished', price: 6999, sub: '4 Beds, Hall, Kitchen, 4 Baths, 4 Balconies (Furnished)', fur: true, count: 0 },
-  'villa_deep': { name: 'Luxury Independent Villa Deep Cleaning', price: 7500, sqFt: 1500, sub: 'Multi-Floor Independent House / Duplex Villa', fur: false, count: 0 },
-  'kitchen': { name: 'Kitchen Deep Clean', price: 1499, sub: 'Chimney, stove, sink & tile degrease', fur: false, count: 0 },
-  'bathroom': { name: 'Bathroom Deep Clean', price: 399, sub: 'Tile descaling & commode deep wash', fur: false, count: 0 },
-  'living': { name: 'Living Room & Sofa', price: 699, sub: 'Sofa shampooing & floor polish', fur: true, count: 0 },
-  'window': { name: 'Window Glass & Grill', price: 199, sub: 'Squeegee wiper & track suction', fur: false, count: 0 },
-  'addon_ceiling': { name: 'Ceiling dusting & cobweb cleaning', price: 199, sub: 'Add-on service', fur: false, count: 0 },
-  'addon_sofa': { name: 'Sofa & upholstery wet shampooing', price: 149, sub: 'Add-on service', fur: false, count: 0 },
-  'addon_balcony': { name: 'Balcony deep cleaning', price: 499, sub: 'Add-on service', fur: false, count: 0 }
-};
-
-window.authOtp = '';
-window.isAuth = false;
-window.userPhone = '';
-window.mapObj = null;
-window.markerObj = null;
-window.pinLat = 17.4190;
-window.pinLng = 78.3489;
-window.pinAddr = '';
-
-window.hasMainPackage = function() {
-  for (var k in window.services) {
-    if (k.indexOf('addon_') !== 0 && window.services[k].count > 0) return true;
-  }
-  return false;
-};
-
-window.getTotal = function() {
-  var t = 0;
-  for (var k in window.services) {
-    if (window.services[k].count > 0) t += window.services[k].price * window.services[k].count;
-  }
-  return t;
-};
-
-window.syncUI = function() {
-  var c = 0;
-  var mainSelected = window.hasMainPackage();
-
-  if (!mainSelected) {
-    ['addon_ceiling', 'addon_sofa', 'addon_balcony'].forEach(function(ak) {
-      if (window.services[ak]) window.services[ak].count = 0;
-    });
-  }
-
-  for (var k in window.services) {
-    var s = window.services[k];
-    c += s.count;
-    var btn = document.getElementById('btn-' + k);
-    if (btn) {
-      if (k === 'villa_deep') {
-        btn.textContent = s.count > 0 ? 'Added ✓' : '+ Add Villa Clean';
-      } else if (k.indexOf('addon_') === 0) {
-        if (!mainSelected) {
-          btn.style.display = 'none';
-        } else {
-          btn.style.display = 'inline-block';
-          btn.textContent = s.count > 0 ? '✓ Added' : 'Add';
-        }
-      } else {
-        btn.textContent = s.count > 0 ? '✓' : '+ Add';
-      }
-      btn.style.backgroundColor = s.count > 0 ? '#5c3cd6' : '';
-      btn.style.color = s.count > 0 ? '#ffffff' : '';
-    }
-  }
-  var tot = window.getTotal();
-  var bar = document.getElementById('homeBottomBar');
-  var catVisible = !document.getElementById('catalogScreen').classList.contains('hidden');
-  if (bar) {
-    if (c > 0 && catVisible) {
-      bar.classList.remove('hidden');
-      bar.style.display = 'flex';
-    } else {
-      bar.classList.add('hidden');
-      bar.style.display = 'none';
-    }
-  }
-  if (document.getElementById('bottomTotalPrice')) document.getElementById('bottomTotalPrice').textContent = '₹' + tot.toLocaleString('en-IN');
-  if (document.getElementById('bottomItemCount')) document.getElementById('bottomItemCount').textContent = c + (c === 1 ? ' service selected' : ' services selected');
-  if (document.getElementById('navCartCount')) document.getElementById('navCartCount').textContent = c;
-  if (document.getElementById('billFinalAmount')) document.getElementById('billFinalAmount').textContent = '₹' + tot.toLocaleString('en-IN');
-  if (document.getElementById('billItemTotal')) document.getElementById('billItemTotal').textContent = '₹' + tot.toLocaleString('en-IN');
-};
-
-window.toggleItem = function(key) {
-  if (!window.services[key]) return;
-  if (key.indexOf('addon_') === 0 && !window.hasMainPackage()) return;
-  window.services[key].count = window.services[key].count > 0 ? 0 : 1;
-  window.syncUI();
-  if (!document.getElementById('cartScreen').classList.contains('hidden')) {
-    var totalCount = 0;
-    for (var k in window.services) totalCount += window.services[k].count;
-    if (totalCount === 0) window.showScreen('catalogScreen');
-    else window.renderCart();
-  }
-};
-
-window.updateVilla = function(val) {
-  var sq = parseInt(val) || 500;
-  window.services['villa_deep'].sqFt = sq;
-  window.services['villa_deep'].price = sq * 5;
-  var el = document.getElementById('price-display-villa_deep');
-  if (el) el.textContent = '₹' + window.services['villa_deep'].price.toLocaleString('en-IN');
-  window.syncUI();
-};
-
-window.goAbout = function() {
-  window.showScreen('catalogScreen');
-  var ab = document.getElementById('aboutSection');
-  if (ab) ab.scrollIntoView({ behavior: 'smooth' });
-};
-
-window.showScreen = function(id) {
-  ['catalogScreen', 'cartScreen', 'addressScreen'].forEach(function(s) {
-    var el = document.getElementById(s);
-    if (el) {
-      if (s === id) el.classList.remove('hidden');
-      else el.classList.add('hidden');
-    }
-  });
-  window.scrollTo(0, 0);
-  window.syncUI();
-};
-
-window.openCart = function() {
-  var c = 0;
-  for (var k in window.services) c += window.services[k].count;
-  if (c === 0) { alert('Please add at least 1 service first.'); return; }
-  window.renderCart();
-  window.showScreen('cartScreen');
-};
-
-window.renderCart = function() {
-  var box = document.getElementById('cartScreenItems');
-  if (!box) return;
-  var html = '';
-  for (var k in window.services) {
-    var s = window.services[k];
-    if (s.count > 0) {
-      html += '<div class="py-3 flex justify-between items-start">' +
-        '<div><h4 class="text-xs font-bold text-slate-900">' + s.name + '</h4>' +
-        '<p class="text-[11px] text-slate-500">' + s.sub + '</p></div>' +
-        '<div class="text-right"><span class="text-xs font-bold text-slate-900 block">₹' + s.price.toLocaleString('en-IN') + '</span>' +
-        '<button onclick="window.toggleItem(\'' + k + '\')" type="button" class="text-rose-500 font-bold text-[10px] mt-1 bg-rose-50 px-2 py-0.5 rounded">Remove</button></div></div>';
-    }
-  }
-  box.innerHTML = html;
-  window.syncUI();
-};
-
-window.openDetails = function(key) {
-  var s = window.services[key];
-  if (!s) return;
-  document.getElementById('detailModalTitle').textContent = s.name;
-  document.getElementById('detailModalSubtitle').textContent = s.sub;
-  document.getElementById('detailModalPrice').textContent = '₹' + s.price.toLocaleString('en-IN');
-
-  var sections = [];
-  if (key === 'kitchen') {
-    sections = [
-      {
-        title: 'Kitchen Deep Cleaning Scope',
-        img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80',
-        items: [
-          'Chimney outer hood, filters & exhaust fan degreasing',
-          'Gas stove, burner, countertop & wall tiles oil stain removal',
-          'Sink descaling, tap mirror polishing & drain sanitization',
-          'Inside & outside cleaning of kitchen cabinets & rotary machine floor scrubbing'
-        ]
-      }
-    ];
-  } else if (key === 'bathroom') {
-    sections = [
-      {
-        title: 'Bathroom Deep Cleaning Scope',
-        img: 'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=600&q=80',
-        items: [
-          'Wall & floor tiles hard-water scale & yellow stain removal',
-          'Commode, washbasin & shower area deep sanitization',
-          'Chrome taps, shower head & mirror polishing',
-          'Exhaust fan, window louvers & door wiping'
-        ]
-      }
-    ];
-  } else if (key === 'living') {
-    sections = [
-      {
-        title: 'Living Room & Sofa Cleaning Scope',
-        img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80',
-        items: [
-          'Dry vacuuming of sofa, cushions & curtains',
-          'Wet foam shampooing & stain extraction for fabric sofa',
-          'TV unit, center table, fans & cobweb dusting',
-          'Rotary machine floor scrubbing & polishing'
-        ]
-      }
-    ];
-  } else if (key === 'window') {
-    sections = [
-      {
-        title: 'Window Glass & Grill Cleaning Scope',
-        img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80',
-        items: [
-          'Sliding window tracks vacuuming & mud/dust removal',
-          'Mosquito mesh washing & both-side glass squeegee cleaning',
-          'Safety grill & window sill wet wiping'
-        ]
-      }
-    ];
-  } else {
-    sections = [
-      {
-        title: 'Living Room & Bedrooms',
-        img: s.fur
-          ? 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80'
-          : 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80',
-        items: s.fur
-          ? [
-              'Single-disc rotary machine floor scrubbing & buffing',
-              'Dry vacuuming of sofas, mattresses, pillows & curtains',
-              'Exterior wiping of wardrobes, beds, TV unit & furniture',
-              'Fans, AC outer, lights & cobweb removal'
-            ]
-          : [
-              'Industrial single-disc rotary machine floor scrubbing',
-              'Inside & outside cleaning of all Living Room & Bedroom cupboards',
-              'Fans, lights, switchboards & cobweb removal'
-            ]
-      },
-      {
-        title: 'Kitchen Deep Cleaning',
-        img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80',
-        items: [
-          'Chimney outer, stove, countertop & wall tiles degreasing',
-          'Inside & outside cleaning of kitchen cabinets & sink descaling',
-          'Floor machine scrubbing & cobweb removal'
-        ]
-      },
-      {
-        title: 'Bathrooms, Balconies & Windows',
-        img: 'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=600&q=80',
-        items: [
-          'Bathroom tiles hard-water descaling, commode wash & tap polish',
-          'Balcony floor scrubbing, railing & utility washing',
-          'Windows, sliding tracks, mosquito mesh & safety grill cleaning'
-        ]
-      }
-    ];
-  }
-
-  var html = '';
-  sections.forEach(function(sec) {
-    html += '<div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">' +
-      '<img src="' + sec.img + '" class="w-full h-28 object-cover">' +
-      '<div class="p-3 space-y-1.5">' +
-        '<h4 class="font-extrabold text-xs text-slate-900">' + sec.title + '</h4>' +
-        '<ul class="space-y-1 text-[11px] text-slate-700">';
-    sec.items.forEach(function(it) {
-      html += '<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span><span>' + it + '</span></li>';
-    });
-    html += '</ul></div></div>';
-  });
-
-  if (s.fur) {
-    html += '<div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-[10.5px] text-amber-950">' +
-      '⚠️ Wardrobe & living room cupboard interiors are NOT included in the standard furnished package (available upon prior phone discussion).' +
-      '</div>';
-  }
-
-  document.getElementById('detailSectionsContainer').innerHTML = html;
-
-  var scrollBox = document.getElementById('detailScrollArea');
-  if (scrollBox) scrollBox.scrollTop = 0;
-
-  var backdrop = document.getElementById('detailsModalBackdrop');
-  backdrop.classList.remove('hidden');
-  backdrop.classList.add('flex');
-};
-
-window.closeDetails = function() {
-  var backdrop = document.getElementById('detailsModalBackdrop');
-  backdrop.classList.add('hidden');
-  backdrop.classList.remove('flex');
-};
-
-window.openAuth = function() {
-  if (window.isAuth) { window.goAddress(); return; }
-  document.getElementById('sheetOtpBlock').classList.add('hidden');
-  document.getElementById('sheetContinueBtn').textContent = 'Continue';
-  document.getElementById('phoneAuthModal').classList.remove('hidden');
-};
-
-window.closeAuth = function() {
-  document.getElementById('phoneAuthModal').classList.add('hidden');
-};
-
-window.stepAuth = function() {
-  var ph = document.getElementById('sheetPhoneInput').value.trim();
-  if (!/^\d{10}$/.test(ph)) { alert('Enter a valid 10-digit mobile number.'); return; }
-  var otpBox = document.getElementById('sheetOtpBlock');
-  if (otpBox.classList.contains('hidden')) {
-    window.userPhone = ph;
-    window.authOtp = Math.floor(1000 + Math.random() * 9000).toString();
-    document.getElementById('sheetCodeDisplay').textContent = window.authOtp;
-    otpBox.classList.remove('hidden');
-    document.getElementById('sheetContinueBtn').textContent = 'Verify & Proceed';
-    return;
-  }
-  if (document.getElementById('sheetOtpInput').value.trim() === window.authOtp) {
-    window.isAuth = true;
-    window.closeAuth();
-    window.goAddress();
-  } else {
-    alert('Incorrect 4-digit code.');
-  }
-};
-
-window.goAddress = function() {
-  window.showScreen('addressScreen');
-  document.getElementById('displayVerifiedPhone').textContent = '+91 ' + window.userPhone;
-  document.getElementById('addressBillTotal').textContent = '₹' + window.getTotal().toLocaleString('en-IN');
-  var dp = document.getElementById('custDate');
-  if (dp && !dp.value) dp.value = new Date().toISOString().split('T')[0];
-};
-
-window.openMap = function() {
-  var m = document.getElementById('pinMapModal');
-  m.classList.remove('hidden');
-  m.classList.add('flex');
-  setTimeout(function() {
-    if (!window.mapObj && typeof L !== 'undefined') {
-      window.mapObj = L.map('leafletPinMap').setView([window.pinLat, window.pinLng], 16);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(window.mapObj);
-      window.markerObj = L.marker([window.pinLat, window.pinLng], { draggable: true }).addTo(window.mapObj);
-      window.mapObj.on('click', function(e) { window.setPin(e.latlng.lat, e.latlng.lng); });
-      window.markerObj.on('dragend', function(e) { var p = e.target.getLatLng(); window.setPin(p.lat, p.lng); });
-    } else if (window.mapObj) {
-      window.mapObj.invalidateSize();
-    }
-    window.gpsMap();
-  }, 150);
-};
-
-window.setPin = function(lat, lng) {
-  window.pinLat = lat;
-  window.pinLng = lng;
-  if (window.mapObj && window.markerObj) {
-    window.mapObj.setView([lat, lng], 17);
-    window.markerObj.setLatLng([lat, lng]);
-  }
-  document.getElementById('pinCoordsText').textContent = lat.toFixed(6) + ', ' + lng.toFixed(6);
-  fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng)
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
-      window.pinAddr = (d && d.display_name) ? d.display_name : '';
-      document.getElementById('modalPinAddressText').textContent = window.pinAddr || (lat.toFixed(6) + ', ' + lng.toFixed(6));
-    }).catch(function() {});
-};
-
-window.gpsMap = function() {
-  if (!navigator.geolocation) return;
-  document.getElementById('modalPinAddressText').textContent = 'Detecting GPS location...';
-  navigator.geolocation.getCurrentPosition(function(pos) {
-    window.setPin(pos.coords.latitude, pos.coords.longitude);
-  }, function() {
-    document.getElementById('modalPinAddressText').textContent = 'Tap on map or search area above.';
-  }, { enableHighAccuracy: true, timeout: 8000 });
-};
-
-window.searchMap = function() {
-  var q = document.getElementById('mapSearchInput').value.trim();
-  if (!q) return;
-  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
-      if (d && d.length > 0) window.setPin(parseFloat(d[0].lat), parseFloat(d[0].lon));
-      else alert('Location not found.');
-    }).catch(function() {});
-};
-
-window.confirmMap = function() {
-  var link = 'https://www.google.com/maps?q=' + window.pinLat.toFixed(6) + ',' + window.pinLng.toFixed(6);
-  var box = document.getElementById('custAddr');
-  box.value = 'Google Maps: ' + link + (window.pinAddr ? '\n' + window.pinAddr : '');
-  document.getElementById('pinMapModal').classList.add('hidden');
-  document.getElementById('pinMapModal').classList.remove('flex');
-  var aptBox = document.getElementById('custApt');
-  if (aptBox && !aptBox.value) aptBox.focus();
-};
-
-window.sendWhatsApp = function() {
-  var name = document.getElementById('custName').value.trim();
-  var date = document.getElementById('custDate').value;
-  var slot = document.getElementById('custSlot').value;
-  var apt = document.getElementById('custApt').value.trim();
-  var block = document.getElementById('custBlock').value.trim();
-  var door = document.getElementById('custDoor').value.trim();
-  var addr = document.getElementById('custAddr').value.trim();
-
-  if (!name) { alert('Please enter your Full Name.'); document.getElementById('custName').focus(); return; }
-  if (!apt) { alert('Please enter Apartment / Society Name.'); document.getElementById('custApt').focus(); return; }
-  if (!door) { alert('Please enter Door / Flat Number.'); document.getElementById('custDoor').focus(); return; }
-  if (!addr) { alert('Please pin your location or enter Area/Landmark.'); document.getElementById('custAddr').focus(); return; }
-
-  var items = [];
-  for (var k in window.services) {
-    if (window.services[k].count > 0) items.push(window.services[k].name + ' (₹' + window.services[k].price + ')');
-  }
-  var msg = '*New Booking - Full Home Deep Cleaning Service*\n\n' +
-    '👤 *Name:* ' + name + '\n' +
-    '📱 *Phone:* ' + window.userPhone + '\n' +
-    '🧹 *Services:*\n• ' + items.join('\n• ') + '\n\n' +
-    '💰 *Total:* ₹' + window.getTotal().toLocaleString('en-IN') + '\n' +
-    '📅 *Date:* ' + date + ' (' + slot + ')\n' +
-    '🏢 *Apartment Name:* ' + apt + '\n' +
-    '🏗️ *Block / Tower:* ' + (block || 'N/A') + '\n' +
-    '🚪 *Door / Flat No.:* ' + door + '\n' +
-    '📍 *Location & Area:*\n' + addr;
-  window.open('https://wa.me/919908093964?text=' + encodeURIComponent(msg), '_blank');
-};
-</script>
 <style>
-  html, body { margin: 0; padding: 0; width: 100%; min-height: 100%; font-family: sans-serif; background: #f8fafc; -webkit-tap-highlight-color: transparent; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
+:root{color-scheme:light;--brand:#5c3cd6;--brand2:#4527b8;--soft:#efebfd;--ink:#111827;--mut:#5b6472;--line:#e4e7ee;--bg:#f6f7fb;--wa:#16a34a;--warn:#b45309}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;font-size:16px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+.hidden{display:none!important}
+svg{flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body class="bg-slate-50 text-slate-800 pb-24">
+<body>
 
-  <!-- Sticky Top Header -->
-  <header class="sticky top-0 bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between z-30 shadow-xs">
-    <div class="flex items-center gap-2">
-      <img src="logo.jpg" alt="Full Home Deep Cleaning Service" class="w-9 h-9 rounded-full object-cover border border-slate-200">
-      <div>
-        <h1 class="text-xs sm:text-sm font-bold leading-tight text-slate-900">Full Home Deep Cleaning Service</h1>
-        <p class="text-[9px] text-slate-400 font-medium">Nanakramguda, Hyderabad</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button onclick="window.goAbout()" type="button" class="bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-full text-[11px] font-bold">About</button>
-      <a href="tel:+919908093964" class="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-sm">📞</a>
-      <a href="https://wa.me/919908093964?text=Hello%20Full%20Home%20Deep%20Cleaning%20Service" target="_blank" class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm">💬</a>
-      <button onclick="window.openCart()" type="button" class="bg-slate-100 text-slate-800 px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">
-        <span>🛒</span><span id="navCartCount" class="bg-[#5c3cd6] text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+<!-- ===== Header ===== -->
+<style>
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit}
+.logo{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--brand);font-size:13px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand h1{font-size:14px;line-height:1.2;margin:0;font-weight:800}
+.brand p{margin:0;font-size:11.5px;color:var(--mut)}
+.tact{display:flex;align-items:center;gap:6px}
+.tbtn{height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
+.cnt{background:var(--brand);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
+@media(max-width:380px){.hide-xs{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" onclick="showScreen('catalogScreen');return false;">
+      <span class="logo"><img src="https://fullhomedeepcleaningservice.github.io/logo.jpg" alt="Full Home Deep Cleaning Service logo" onerror="this.parentNode.textContent='FH'"></span>
+      <span><h1>Full Home Deep Cleaning Service</h1><p>Nanakramguda, Hyderabad</p></span>
+    </a>
+    <div class="tact">
+      <button class="tbtn hide-xs" type="button" onclick="goAbout()">About</button>
+      <button class="tbtn" type="button" onclick="openCart()" aria-label="Open cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"/></svg>
+        <span id="navCartCount" class="cnt">0</span>
       </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <!-- Screen 1: Catalog -->
-  <div id="catalogScreen" class="pb-10">
-    <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
-      <span class="font-bold">Full Home / By Room Cleaning</span>
-      <span class="text-slate-500 text-[10px]">⚡ Earliest: Tomorrow, 8:00 AM</span>
+<!-- ===== Screen 1: Catalog ===== -->
+<div id="catalogScreen">
+
+<style>
+.hero{background:var(--brand);color:#fff;padding:22px 0 20px}
+.hero h2{font-size:clamp(24px,6vw,38px);line-height:1.1;margin:0 0 8px;font-weight:800;max-width:720px}
+.hero p{margin:0 0 14px;color:#e6e0ff;max-width:640px}
+.trust{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.hmeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:#e6e0ff}
+.hmeta b{color:#fff}
+.hcta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.hcta a{height:46px;padding:0 18px;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px}
+.hcta .a1{background:#fff;color:var(--brand)}
+.hcta .a2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <h2>Home deep cleaning in Nanakramguda &amp; Financial District</h2>
+    <p>Trained staff, machine floor scrubbing and eco-safe cleaning agents. Book in two minutes and pay only after the work is done.</p>
+    <ul class="trust">
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Pay After Service</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Eco-Safe Agents</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Trained Staff</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Free Rework Support</li>
+    </ul>
+    <div class="hmeta">
+      <span>Earliest slot: <b>Tomorrow, 8:00 AM</b></span>
+      <span>Serving: <b>Nanakramguda, Narsingi, Kokapet, Tellapur, Financial District</b></span>
     </div>
-
-    <div class="pt-3 px-3 max-w-xl mx-auto">
-      <h3 class="text-xs font-bold text-slate-800 mb-2">People also take</h3>
-      <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
-        <div class="min-w-[125px] w-[125px] bg-white border border-slate-200 rounded-xl p-2 flex flex-col justify-between">
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=250&q=80" class="w-full h-16 object-cover rounded-lg mb-1">
-          <span class="text-[10px] font-bold text-slate-900 leading-tight block">Ceiling dusting & cobweb cleaning</span>
-          <div class="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
-            <span class="text-xs font-extrabold">₹199</span>
-            <button id="btn-addon_ceiling" onclick="window.toggleItem('addon_ceiling')" style="display: none;" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded text-[#5c3cd6] border border-slate-200">Add</button>
-          </div>
-        </div>
-        <div class="min-w-[125px] w-[125px] bg-white border border-slate-200 rounded-xl p-2 flex flex-col justify-between">
-          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=250&q=80" class="w-full h-16 object-cover rounded-lg mb-1">
-          <span class="text-[10px] font-bold text-slate-900 leading-tight block">Sofa & upholstery wet shampooing</span>
-          <div class="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
-            <span class="text-xs font-extrabold">₹149</span>
-            <button id="btn-addon_sofa" onclick="window.toggleItem('addon_sofa')" style="display: none;" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded text-[#5c3cd6] border border-slate-200">Add</button>
-          </div>
-        </div>
-        <div class="min-w-[125px] w-[125px] bg-white border border-slate-200 rounded-xl p-2 flex flex-col justify-between">
-          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=250&q=80" class="w-full h-16 object-cover rounded-lg mb-1">
-          <span class="text-[10px] font-bold text-slate-900 leading-tight block">Balcony deep cleaning</span>
-          <div class="flex items-center justify-between mt-2 pt-1 border-t border-slate-100">
-            <span class="text-xs font-extrabold">₹499</span>
-            <button id="btn-addon_balcony" onclick="window.toggleItem('addon_balcony')" style="display: none;" type="button" class="text-[10px] font-bold px-2 py-0.5 rounded text-[#5c3cd6] border border-slate-200">Add</button>
-          </div>
-        </div>
-      </div>
+    <div class="hcta">
+      <a class="a1" href="#packages">See packages &amp; prices</a>
+      <a class="a2" href="tel:+919908093964">Call +91 99080 93964</a>
     </div>
-
-    <main class="max-w-xl mx-auto px-2.5 pt-3 pb-8 space-y-5">
-      <div>
-        <h2 class="text-sm font-bold text-slate-900 mb-2.5">Full Home & Post-Construction Deep Cleaning</h2>
-        <div class="grid grid-cols-2 gap-2.5">
-          <!-- 1 BHK Unf (Empty Room Photo - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('1bhk_unf')" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">1 BHK Unfurnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.78 (850K)</p>
-              </div>
-              <button onclick="window.openDetails('1bhk_unf')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹2,499</span>
-                <button id="btn-1bhk_unf" onclick="window.toggleItem('1bhk_unf')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 1 BHK Fur (Clean Furnished Room - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('1bhk_fur')" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">1 BHK Furnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.79 (1.1M)</p>
-              </div>
-              <button onclick="window.openDetails('1bhk_fur')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹3,299</span>
-                <button id="btn-1bhk_fur" onclick="window.toggleItem('1bhk_fur')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 2 BHK Unf (Empty Room Photo - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('2bhk_unf')" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">2 BHK Unfurnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.79 (920K)</p>
-              </div>
-              <button onclick="window.openDetails('2bhk_unf')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹3,299</span>
-                <button id="btn-2bhk_unf" onclick="window.toggleItem('2bhk_unf')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 2 BHK Fur (Clean Furnished Room - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('2bhk_fur')" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">2 BHK Furnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.82 (1.4M)</p>
-              </div>
-              <button onclick="window.openDetails('2bhk_fur')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹4,499</span>
-                <button id="btn-2bhk_fur" onclick="window.toggleItem('2bhk_fur')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 3 BHK Unf (Empty Room Photo - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('3bhk_unf')" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">3 BHK Unfurnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.80 (750K)</p>
-              </div>
-              <button onclick="window.openDetails('3bhk_unf')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹4,499</span>
-                <button id="btn-3bhk_unf" onclick="window.toggleItem('3bhk_unf')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 3 BHK Fur (Clean Furnished Room - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('3bhk_fur')" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">3 BHK Furnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.83 (890K)</p>
-              </div>
-              <button onclick="window.openDetails('3bhk_fur')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹5,499</span>
-                <button id="btn-3bhk_fur" onclick="window.toggleItem('3bhk_fur')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 4 BHK Unf (Empty Room Photo - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('4bhk_unf')" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">4 BHK Unfurnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.81 (500K)</p>
-              </div>
-              <button onclick="window.openDetails('4bhk_unf')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹5,999</span>
-                <button id="btn-4bhk_unf" onclick="window.toggleItem('4bhk_unf')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <!-- 4 BHK Fur (Clean Furnished Room - No Person) -->
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('4bhk_fur')" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5 flex flex-col flex-grow justify-between">
-              <div>
-                <h3 class="text-xs font-bold text-slate-900">4 BHK Furnished</h3>
-                <p class="text-[10px] text-slate-500 mt-0.5">★ 4.84 (620K)</p>
-              </div>
-              <button onclick="window.openDetails('4bhk_fur')" type="button" class="mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹6,999</span>
-                <button id="btn-4bhk_fur" onclick="window.toggleItem('4bhk_fur')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Villa -->
-      <div>
-        <h2 class="text-sm font-bold text-slate-900 mb-2.5">Independent Villa Deep Cleaning</h2>
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <img onclick="window.openDetails('villa_deep')" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80" class="w-full h-36 object-cover">
-          <div class="p-3.5 space-y-3">
-            <div class="flex items-baseline justify-between">
-              <h3 class="text-sm font-bold text-slate-900">Luxury Independent Villa Deep Cleaning</h3>
-              <span class="text-xs font-black text-amber-600">₹5 / sq.ft</span>
-            </div>
-            <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
-              <span class="text-[11px] font-semibold">Built-up Area:</span>
-              <div class="flex items-center gap-1.5 w-32">
-                <input type="number" step="100" min="500" value="1500" oninput="window.updateVilla(this.value)" class="w-full text-xs font-bold px-2 py-1 bg-white border border-slate-300 rounded text-right">
-                <span class="text-xs font-bold text-slate-500">sq.ft</span>
-              </div>
-            </div>
-            <button onclick="window.openDetails('villa_deep')" type="button" class="w-full py-1.5 text-[11px] font-bold text-[#5c3cd6] bg-slate-50 rounded-lg border border-slate-200">View details</button>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-              <div>
-                <span class="text-[10px] text-slate-400 block">Estimated Total</span>
-                <span id="price-display-villa_deep" class="text-sm font-black">₹7,500</span>
-              </div>
-              <button id="btn-villa_deep" onclick="window.toggleItem('villa_deep')" type="button" class="text-xs font-bold px-4 py-1.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200">+ Add Villa Clean</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Single Services -->
-      <div>
-        <h2 class="text-sm font-bold text-slate-900 mb-2.5">Kitchen & Individual Services</h2>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('kitchen')" src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5">
-              <h3 class="text-xs font-bold">Kitchen Deep Clean</h3>
-              <button onclick="window.openDetails('kitchen')" type="button" class="w-full mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹1,499</span>
-                <button id="btn-kitchen" onclick="window.toggleItem('kitchen')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('bathroom')" src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5">
-              <h3 class="text-xs font-bold">Bathroom Deep Clean</h3>
-              <button onclick="window.openDetails('bathroom')" type="button" class="w-full mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹399</span>
-                <button id="btn-bathroom" onclick="window.toggleItem('bathroom')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('living')" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5">
-              <h3 class="text-xs font-bold">Living Room & Sofa</h3>
-              <button onclick="window.openDetails('living')" type="button" class="w-full mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹699</span>
-                <button id="btn-living" onclick="window.toggleItem('living')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col justify-between">
-            <img onclick="window.openDetails('window')" src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=600&q=80" class="w-full h-28 object-cover">
-            <div class="p-2.5">
-              <h3 class="text-xs font-bold">Window Glass & Grill</h3>
-              <button onclick="window.openDetails('window')" type="button" class="w-full mt-2 py-1 text-[9.5px] font-bold text-[#5c3cd6] bg-slate-50 rounded border border-slate-200">View details</button>
-              <div class="mt-2.5 flex items-center justify-between pt-1.5 border-t border-slate-100">
-                <span class="text-xs font-extrabold">₹199</span>
-                <button id="btn-window" onclick="window.toggleItem('window')" type="button" class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-200">+ Add</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-<!-- Owner Profile Card -->
-<!-- Combined About & Owner Profile Section -->
-<section id="aboutSection" class="pt-2 px-3 max-w-xl mx-auto">
-  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center">
-    
-    <!-- Owner Photo & Name -->
-    <img src="owner.jpg" alt="Hafizur Rahman Mazumder - Owner" style="width: 120px; height: 120px; object-fit: cover; object-position: top; border-radius: 50%; border: 4px solid #0b5ed7; box-shadow: 0 4px 12px rgba(11,94,215,0.2); margin: 0 auto 12px; display: block;">
-    
-    <span class="text-[10px] font-extrabold text-blue-600 uppercase tracking-wider">About Us</span>
-    <h2 class="text-lg font-extrabold text-slate-900 mt-1">Hafizur Rahman Mazumder</h2>
-    <p class="text-[11px] font-bold text-blue-600 uppercase tracking-wide mb-3">Founder &amp; Owner • Full Home Deep Cleaning Service</p>
-    
-    <!-- Description -->
-    <p class="text-xs text-slate-600 leading-relaxed mb-4">
-      Serving all of Hyderabad 24/7 with professional residential &amp; commercial deep cleaning using industrial rotary scrubbers, high-suction vacuums, and eco-safe agents. We believe in honest pricing, quality work, and <strong>Cash After Service</strong>.
-    </p>
-    
-    <!-- Contact Details Box -->
-    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-left text-xs text-slate-700 space-y-1.5 mb-4">
-      <p>📍 <strong>Location:</strong> Nanakramguda, Financial District, Hyderabad</p>
-      <p>📞 <strong>Phone:</strong> <a href="tel:+919908093964" class="text-blue-600 font-bold">+91 99080 93964</a></p>
-      <p>✉️ <strong>Email:</strong> <a href="mailto:kayasuddinmazumder@gmail.com" class="text-blue-600 font-medium">kayasuddinmazumder@gmail.com</a></p>
-    </div>
-    
-    <!-- Single Call & WhatsApp Buttons -->
-    <div class="grid grid-cols-2 gap-2.5">
-      <a href="tel:+919908093964" class="bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
-        📞 Call Now
-      </a>
-      <a href="https://wa.me/919908093964?text=Hello%20Full%20Home%20Deep%20Cleaning%20Service" target="_blank" class="bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
-        💬 WhatsApp
-      </a>
-    </div>
-    
   </div>
 </section>
-<!-- Legal Footer (Privacy Policy & Terms & Conditions) -->
-<footer class="mt-6 pb-20 px-3 max-w-xl mx-auto text-center">
-  <div class="border-t border-slate-200 pt-4">
-    <p class="text-[11px] font-bold text-slate-700">© 2026 Full Home Deep Cleaning Service</p>
-    <p class="text-[10px] text-slate-500 mt-0.5">Nanakramguda, Financial District, Hyderabad • +91 99080 93964</p>
-    
-    <div class="flex items-center justify-center gap-3 mt-2.5 text-[11px] font-semibold text-blue-600">
-      <button type="button" onclick="document.getElementById('privacyModal').classList.remove('hidden')" class="hover:underline">Privacy Policy</button>
-      <span class="text-slate-300">|</span>
-      <button type="button" onclick="document.getElementById('termsModal').classList.remove('hidden')" class="hover:underline">Terms &amp; Conditions</button>
+
+<style>
+main.wrap{padding-top:18px;padding-bottom:10px}
+.sec{margin-bottom:26px}
+.sec>h2{font-size:19px;margin:0 0 4px;font-weight:800}
+.sec>.lead{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;background:linear-gradient(135deg,#e9e3fd,#dcefe6);position:relative;cursor:pointer;display:block;width:100%;border:0;padding:0}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:8px;top:8px;background:#fff;color:var(--ink);font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.cb{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb h3{font-size:14px;margin:0;line-height:1.25}
+.sub{font-size:12px;color:var(--mut);line-height:1.35}
+.more{align-self:flex-start;font-size:12.5px;color:var(--brand);font-weight:800;background:none;border:0;padding:6px 0;min-height:32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid #eef0f5}
+.price{font-weight:800;font-size:15px;line-height:1.15}
+.unit{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.add{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand);background:#fff;font-weight:800;font-size:13px;white-space:nowrap}
+.add.on{background:var(--brand);color:#fff}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--brand);border-radius:999px;overflow:hidden;background:#fff}
+.step button{width:36px;height:36px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:18px;line-height:1}
+.step span{min-width:26px;text-align:center;font-weight:800;font-size:14px}
+.lock{font-size:11px;color:var(--mut);font-weight:700;text-align:right;line-height:1.2;max-width:90px}
+.note{background:var(--soft);border:1px solid #d9d0fb;border-radius:12px;padding:10px 12px;font-size:13px;color:#3b2a8f;margin-top:10px}
+</style>
+<main class="wrap">
+
+  <section class="sec" id="packages">
+    <h2>Full home deep cleaning</h2>
+    <p class="lead">Fixed price for the whole flat. Tap a card to see what is included and what is not.</p>
+    <div class="grid" id="homeGrid"></div>
+    <div class="note"><b>Sofa pricing, made clear:</b> furnished packages include dry vacuuming of sofas. Wet foam shampooing is extra at <b>₹149 per seat</b> (add-on below), or choose the <b>Living Room &amp; Sofa</b> package at ₹699 for the full living room plus one sofa set.</div>
+  </section>
+
+<style>
+.villa{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(min-width:720px){.villa{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.villa .pic{aspect-ratio:16/9;height:100%}
+.vb{padding:14px;display:flex;flex-direction:column;gap:10px}
+.vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vh h3{margin:0;font-size:16px}
+.rate{font-weight:800;color:var(--warn);font-size:13px;white-space:nowrap}
+.sqbox{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sqbox label{font-size:13px;font-weight:700}
+.sqin{display:flex;align-items:center;gap:6px}
+.sqin input{width:92px;height:40px;text-align:center;font-weight:800;border:1px solid #cfd4de;border-radius:10px;background:#fff}
+.sqin button{width:40px;height:40px;border-radius:10px;border:1px solid #cfd4de;background:#fff;font-weight:800;font-size:18px}
+.calc{font-size:12.5px;color:var(--mut)}
+.vt{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef0f5;padding-top:10px}
+.vt .big{font-size:22px;font-weight:800;line-height:1.1}
+</style>
+  <section class="sec">
+    <h2>Independent villa deep cleaning</h2>
+    <p class="lead">Priced by built-up area. Change the size and the total updates instantly.</p>
+    <div class="villa">
+      <button type="button" class="pic" onclick="openDetails('villa_deep')" aria-label="Villa cleaning details"><img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=70" alt="Independent villa" loading="lazy" onerror="this.remove()"><span class="tag">Multi-floor</span></button>
+      <div class="vb">
+        <div class="vh"><h3>Luxury Independent Villa Deep Cleaning</h3><span class="rate">₹5 / sq.ft</span></div>
+        <div class="sqbox">
+          <label for="villaSq">Built-up area</label>
+          <div class="sqin">
+            <button type="button" onclick="stepVilla(-100)" aria-label="Decrease area">−</button>
+            <input type="number" id="villaSq" inputmode="numeric" min="500" max="20000" step="100" value="1500" oninput="updateVilla(this.value)" onblur="fixVilla()" aria-label="Built-up area in square feet">
+            <button type="button" onclick="stepVilla(100)" aria-label="Increase area">+</button>
+          </div>
+        </div>
+        <div class="calc" id="villaCalc">1,500 sq.ft × ₹5 = ₹7,500</div>
+        <button type="button" class="more" onclick="openDetails('villa_deep')">View details: included &amp; not included</button>
+        <div class="vt">
+          <div><span class="unit">Estimated total</span><span id="price-display-villa_deep" class="big">₹7,500</span></div>
+          <span id="ctl-villa_deep"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Kitchen &amp; single services</h2>
+    <p class="lead">Book only the area you need. Prices are per unit where shown.</p>
+    <div class="grid" id="singleGrid"></div>
+  </section>
+
+  <section class="sec" id="addons">
+    <h2>Add-ons</h2>
+    <p class="lead">Available with any package or service above.</p>
+    <div class="grid" id="addonGrid"></div>
+  </section>
+
+<style>
+.steps{display:grid;grid-template-columns:1fr;gap:10px;counter-reset:s}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.stp b.n{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;flex:none}
+.stp h3{margin:0 0 2px;font-size:14.5px}.stp p{margin:0;font-size:13px;color:var(--mut)}
+</style>
+  <section class="sec">
+    <h2>How booking works</h2>
+    <p class="lead">No login, no OTP and no advance payment.</p>
+    <div class="steps">
+      <div class="stp"><b class="n">1</b><div><h3>Pick your services</h3><p>Choose a package, villa size or single services. Prices are shown upfront.</p></div></div>
+      <div class="stp"><b class="n">2</b><div><h3>Add address &amp; time</h3><p>Enter your flat details, pin your location on the map and choose a slot.</p></div></div>
+      <div class="stp"><b class="n">3</b><div><h3>Confirm on WhatsApp</h3><p>Your booking details are filled in for you. Tap Send, and pay after the work is done.</p></div></div>
+    </div>
+  </section>
+
+<style>
+.about{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;grid-template-columns:1fr;text-align:center}
+@media(min-width:720px){.about{grid-template-columns:auto 1fr;text-align:left;align-items:center}}
+.owner{width:116px;height:116px;border-radius:50%;margin:0 auto;border:4px solid var(--brand);background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:34px;font-weight:800;color:var(--brand)}
+.owner img{width:100%;height:100%;object-fit:cover;object-position:top}
+.about .k{font-size:12px;font-weight:800;color:var(--brand)}
+.about h2{margin:2px 0 0;font-size:20px}
+.about .role{margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:700}
+.about p.d{margin:0 0 12px;font-size:14px;color:#374151}
+.cinfo{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;text-align:left;display:grid;gap:4px}
+.cinfo a{color:var(--brand);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cbtns a{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;text-decoration:none;font-size:14px}
+.cb1{background:var(--ink);color:#fff}
+.udyam{display:flex;align-items:center;gap:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 12px;margin-bottom:10px;text-align:left}
+.udyam svg{color:#c2410c}
+.udyam b{display:block;font-size:13.5px;color:#7c2d12}
+.udyam span{font-size:12.5px;color:#9a3412;overflow-wrap:anywhere}.cb2{background:var(--wa);color:#fff}
+</style>
+  <section class="sec" id="aboutSection">
+    <div class="about">
+      <div class="owner"><img src="https://fullhomedeepcleaningservice.github.io/owner.jpg" alt="Hafizur Rahman Mazumder, owner" loading="lazy" onerror="this.parentNode.textContent='HR'"></div>
+      <div>
+        <span class="k">About us</span>
+        <h2>Hafizur Rahman Mazumder</h2>
+        <p class="role">Founder &amp; Owner, Full Home Deep Cleaning Service</p>
+        <p class="d">We deep clean homes across Hyderabad seven days a week, using rotary floor scrubbers, high-suction vacuums and eco-safe cleaning agents. Honest pricing, careful work, and you pay only after the service.</p>
+        <div class="udyam">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 4.5-3 8.3-7 9-4-.7-7-4.5-7-9V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <div><b>Udyam Registered MSME, Govt. of India</b><span>Udyam Reg. No.: UDYAM-TS-09-0299602</span></div>
+        </div>
+        <div class="cinfo">
+          <span><b>Location:</b> Nanakramguda, Financial District, Hyderabad</span>
+          <span><b>Phone:</b> <a href="tel:+919908093964">+91 99080 93964</a></span>
+          <span><b>Email:</b> <a href="mailto:kayasuddinmazumder@gmail.com">kayasuddinmazumder@gmail.com</a></span>
+        </div>
+        <div class="cbtns">
+          <a class="cb1" href="tel:+919908093964">Call Now</a>
+          <a class="cb2" href="https://wa.me/919908093964?text=Hello%20Full%20Home%20Deep%20Cleaning%20Service" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);background:#fff;padding:18px 0 24px;text-align:center}
+.fnote{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;background:#ecfdf3;border:1px solid #bbf0cf;color:#14532d;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:700;margin-bottom:12px}
+footer p{margin:2px 0;font-size:12.5px;color:var(--mut)}
+footer .c{font-weight:800;color:var(--ink)}
+.flinks{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.flinks button{background:none;border:0;color:var(--brand);font-weight:700;font-size:13px;min-height:40px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fnote"><span>No advance payment</span><span>Pay after service</span><span>Transparent pricing, no hidden charges</span></div>
+    <p class="c">© 2026 Full Home Deep Cleaning Service</p>
+    <p>Nanakramguda, Financial District, Hyderabad · +91 99080 93964</p>
+    <p>Udyam Registered MSME · UDYAM-TS-09-0299602</p>
+    <div class="flinks">
+      <button type="button" onclick="openM('privacyModal')">Privacy Policy</button>
+      <button type="button" onclick="openM('termsModal')">Terms &amp; Conditions</button>
     </div>
   </div>
 </footer>
+</div>
 
-<!-- Privacy Policy Modal -->
-<div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto p-5 text-left shadow-xl">
-    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
-      <h3 class="text-sm font-extrabold text-slate-900">Privacy Policy</h3>
-      <button type="button" onclick="document.getElementById('privacyModal').classList.add('hidden')" class="text-slate-500 font-bold text-lg leading-none">&times;</button>
+<!-- ===== Screen 2: Cart ===== -->
+<style>
+.scr{background:#fff;min-height:calc(100vh - 60px)}
+.shead{position:sticky;top:60px;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.shead .wrap{display:flex;align-items:center;gap:10px;height:54px;max-width:620px}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:800}
+.shead h2{margin:0;font-size:16px}
+.sbody{max-width:620px;padding-top:12px;padding-bottom:20px}
+.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eef0f5}
+.ci h4{margin:0;font-size:14px}.ci .sub{margin-top:2px}
+.ci .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.rm{background:#fff1f2;color:#be123c;border:0;border-radius:8px;font-weight:800;font-size:12px;padding:6px 10px}
+.chg{background:none;border:0;color:var(--brand);font-weight:800;font-size:12px;padding:4px 0}
+.bill{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;display:grid;gap:6px;font-size:14px}
+.bill div{display:flex;justify-content:space-between}
+.bill .tot{border-top:1px solid var(--line);padding-top:8px;font-weight:800;font-size:16px}
+.bill .tot span:last-child{color:var(--brand)}
+.green{color:var(--wa);font-weight:800}
+.pay{background:#ecfdf3;border:1px solid #bbf0cf;color:#14532d;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px}
+.pbtn{width:100%;height:52px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;margin-top:14px}
+.pbtn.wa{background:var(--wa)}
+</style>
+<div id="cartScreen" class="scr hidden">
+  <div class="shead"><div class="wrap"><button class="back" type="button" onclick="showScreen('catalogScreen')" aria-label="Back">←</button><h2>Your cart</h2></div></div>
+  <div class="wrap sbody">
+    <div id="cartScreenItems"></div>
+    <div class="bill">
+      <div><span>Item total</span><span id="billItemTotal">₹0</span></div>
+      <div><span>Equipment &amp; cleaning materials</span><span class="green">Included</span></div>
+      <div><span>Taxes &amp; extra charges</span><span class="green">None</span></div>
+      <div class="tot"><span>Total (pay after service)</span><span id="billFinalAmount">₹0</span></div>
     </div>
-    <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
-      <p><strong>Effective Date:</strong> December 2026</p>
-      <p>At <strong>Full Home Deep Cleaning Service</strong> (owned by Hafizur Rahman Mazumder, Hyderabad), we respect your privacy.</p>
-      <p><strong>1. Information We Collect:</strong> When you call, message us on WhatsApp, or book a service, we only collect the details you voluntarily provide (such as your name, phone number, address/location, and service requirements).</p>
-      <p><strong>2. How We Use Information:</strong> Your information is used strictly to provide quotes, schedule appointments, and complete cleaning services at your premises. We do not sell or share your personal details with third parties.</p>
-      <p><strong>3. Analytics &amp; Advertising:</strong> This website uses Google Analytics and Google Ads tracking cookies to understand site visits and improve our service visibility. You can manage cookie preferences in your browser settings.</p>
-      <p><strong>4. Contact Us:</strong> For any privacy-related questions, contact us at <a href="mailto:kayasuddinmazumder@gmail.com" class="text-blue-600 font-medium">kayasuddinmazumder@gmail.com</a> or call <a href="tel:+919908093964" class="text-blue-600 font-medium">+91 99080 93964</a>.</p>
-    </div>
-    <button type="button" onclick="document.getElementById('privacyModal').classList.add('hidden')" class="mt-4 w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Close</button>
+    <div class="pay"><b>No advance payment required.</b> Pay by cash or UPI only after the work is done and you have checked it. The price you see is the price you pay.</div>
+    <button class="pbtn" type="button" onclick="goAddress()">Continue to address &amp; schedule</button>
   </div>
 </div>
 
-<!-- Terms & Conditions Modal -->
-<div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto p-5 text-left shadow-xl">
-    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
-      <h3 class="text-sm font-extrabold text-slate-900">Terms &amp; Conditions</h3>
-      <button type="button" onclick="document.getElementById('termsModal').classList.add('hidden')" class="text-slate-500 font-bold text-lg leading-none">&times;</button>
+<!-- ===== Screen 3: Address & Schedule ===== -->
+<style>
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.sum b{font-size:17px;color:var(--brand)}
+.f{margin-top:12px}
+.f label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid #d4d9e3;border-radius:12px;padding:11px 12px;color:var(--ink)}
+.f textarea{resize:vertical}
+.f input.err,.f textarea.err{border-color:#e11d48;background:#fff1f2}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lochead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.lochead label{margin:0}
+.pinb{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--brand);background:var(--soft);color:var(--brand);font-weight:800;font-size:13px}
+.pinok{display:flex;align-items:center;gap:6px;background:#ecfdf3;border:1px solid #bbf0cf;color:#14532d;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+</style>
+<div id="addressScreen" class="scr hidden">
+  <div class="shead"><div class="wrap"><button class="back" type="button" onclick="showScreen('cartScreen')" aria-label="Back">←</button><h2>Service address &amp; schedule</h2></div></div>
+  <div class="wrap sbody">
+    <div class="sum"><span id="addrItemsText">0 items · Pay after service</span><b id="addressBillTotal">₹0</b></div>
+
+    <div class="f"><label for="custName">Full name *</label><input type="text" id="custName" autocomplete="name" placeholder="Enter your full name"></div>
+    <div class="f"><label for="custPhone">Mobile number *</label><input type="tel" id="custPhone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit mobile number"></div>
+
+    <div class="two">
+      <div class="f"><label for="custDate">Service date *</label><input type="date" id="custDate"></div>
+      <div class="f"><label for="custSlot">Arrival time</label>
+        <select id="custSlot">
+          <option value="08:00 AM">08:00 AM</option><option value="09:00 AM" selected>09:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="11:00 AM">11:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="02:00 PM">02:00 PM</option><option value="04:00 PM">04:00 PM</option>
+        </select>
+      </div>
     </div>
-    <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
-      <p><strong>1. Service Scope:</strong> Deep cleaning covers standard dusting, scrubbing, vacuuming, kitchen degreasing, and bathroom cleaning as confirmed on WhatsApp or phone before starting work.</p>
-      <p><strong>2. Exclusions:</strong> Permanent paint marks, hard cement stains, rust, old sticker/gum stains, and structural damage are generally excluded from standard packages unless discussed and quoted separately.</p>
-      <p><strong>3. Pricing &amp; Payment:</strong> Quotes depend on property size, condition, travel distance within Hyderabad, and labor requirements. We operate on a <strong>Cash After Service</strong> model (payment upon completion and inspection).</p>
-      <p><strong>4. Water &amp; Electricity:</strong> Customers are requested to provide continuous electricity and water supply at the site during the cleaning process.</p>
-      <p><strong>5. Scheduling &amp; Cancellations:</strong> Please inform us at least 2 hours in advance if you need to reschedule or cancel a confirmed booking.</p>
-      <p><strong>6. Valuables:</strong> Customers are advised to keep cash, jewelry, and sensitive personal valuables safely secured before our team arrives.</p>
+
+    <div class="f"><label for="custApt">Apartment / society name *</label><input type="text" id="custApt" placeholder="e.g. Aparna CyberOn / My Home Vihanga"></div>
+    <div class="two">
+      <div class="f"><label for="custBlock">Block / tower</label><input type="text" id="custBlock" placeholder="e.g. Tower 3"></div>
+      <div class="f"><label for="custDoor">Flat / door no. *</label><input type="text" id="custDoor" placeholder="e.g. Flat 402"></div>
     </div>
-    <button type="button" onclick="document.getElementById('termsModal').classList.add('hidden')" class="mt-4 w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Close</button>
+
+    <div class="f">
+      <div class="lochead"><label for="custAddr">Location &amp; area *</label><button class="pinb" type="button" onclick="openMap()">Pin on map</button></div>
+      <div id="pinInfo" class="pinok hidden"></div>
+      <textarea id="custAddr" rows="3" placeholder="Area / landmark, e.g. Near Wipro Circle, Financial District"></textarea>
+      <p class="hint">Pinning your exact location helps our team reach you on time.</p>
+    </div>
+
+    <div class="pay"><b>No advance payment.</b> Pay after service, by cash or UPI. Transparent pricing with no hidden charges.</div>
+    <button class="pbtn wa" type="button" onclick="sendWhatsApp()">Confirm booking via WhatsApp</button>
   </div>
 </div>
 
+<!-- ===== Sticky bottom bar (Call + WhatsApp always visible) ===== -->
+<style>
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(17,24,39,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bbar .wrap{display:flex;gap:8px;align-items:center}
+.ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;text-decoration:none}
+.ic.call{border:1.5px solid #bbf0cf;color:var(--wa);background:#ecfdf3}
+.ic.wa{background:var(--wa);color:#fff}
+.bmain{flex:1;height:50px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:8px;text-decoration:none}
+.bmain.wa{background:var(--wa);justify-content:center}
+.bmain .t{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.bmain .t small{font-weight:600;font-size:11.5px;opacity:.85}
+.wide{flex:1;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;text-decoration:none;font-size:14.5px}
+.wide.call{background:var(--ink);color:#fff}.wide.wa{background:var(--wa);color:#fff}
+</style>
+<div class="bbar" id="homeBottomBar"><div class="wrap" id="bbarInner"></div></div>
 
-  <!-- Fixed Bottom Cart Bar -->
-  <div id="homeBottomBar" style="display: none;" class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t-2 border-indigo-100 px-4 py-3 shadow-[0_-6px_20px_rgba(0,0,0,0.12)] flex items-center justify-between max-w-xl mx-auto">
-    <div>
-      <span id="bottomTotalPrice" class="text-base font-black text-slate-900 block leading-tight">₹0</span>
-      <span id="bottomItemCount" class="text-[11px] font-semibold text-slate-500">0 services selected</span>
+<!-- ===== Modals ===== -->
+<style>
+.mb{position:fixed;inset:0;z-index:60;background:rgba(17,24,39,.6);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:720px){.mb{align-items:center;padding:20px}}
+.panel{background:#fff;width:100%;max-width:540px;border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column}
+@media(min-width:720px){.panel{border-radius:20px}}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ph h3{margin:0;font-size:16px}
+.x{width:38px;height:38px;border-radius:50%;border:0;background:#f1f3f7;font-weight:800;font-size:16px;flex:none}
+.pb{padding:14px 16px;overflow-y:auto;flex:1;display:grid;gap:12px;font-size:14px}
+.pf{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.pf button{width:100%;height:48px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:15px}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.dtop .sub{font-size:13px}
+.dtop .price{color:var(--brand);font-size:18px;text-align:right}
+.box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fbfbfe}
+.box .pic{aspect-ratio:auto;height:120px;cursor:default}
+.box .in{padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:14px}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:13.5px}
+.box li{display:flex;gap:8px;align-items:flex-start}
+.box li i{font-style:normal;font-weight:800;flex:none;width:16px}
+.ok i{color:var(--wa)}
+.no{background:#fff7ed;border-color:#fed7aa}.no h4{color:#9a3412}.no i{color:#c2410c}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;font-size:13px;color:#78350f}
+.legal p{margin:0 0 10px;font-size:13.5px;color:#374151}
+#leafletPinMap{width:100%;height:280px;border-radius:12px;border:1px solid var(--line);background:#eef0f5}
+.msearch{display:flex;gap:6px}
+.msearch input{flex:1;height:44px;border:1px solid #d4d9e3;border-radius:12px;padding:0 12px;background:var(--bg)}
+.msearch button{height:44px;padding:0 12px;border-radius:12px;border:0;font-weight:800;font-size:13px}
+.mgo{background:var(--ink);color:#fff}.mgps{background:#e0f2fe;color:#075985}
+.mpin{font-size:12.5px;color:var(--mut)}
+.mpin b{color:var(--brand)}
+.pin-ic{width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--brand);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:600;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+
+<div id="detailsModalBackdrop" class="mb hidden" onclick="if(event.target===this)closeM('detailsModalBackdrop')">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="ph"><h3 id="detailModalTitle"></h3><button class="x" type="button" onclick="closeM('detailsModalBackdrop')" aria-label="Close">✕</button></div>
+    <div class="pb" id="detailScrollArea">
+      <div class="dtop"><span id="detailModalSubtitle" class="sub"></span><span id="detailModalPrice" class="price"></span></div>
+      <div id="detailSectionsContainer" style="display:grid;gap:12px"></div>
     </div>
-    <button onclick="window.openCart()" type="button" class="bg-[#5c3cd6] text-white font-extrabold px-6 py-3 rounded-xl text-xs uppercase tracking-wide shadow-md">View Cart ➔</button>
+    <div class="pf"><button type="button" id="detailAddBtn" onclick="closeM('detailsModalBackdrop')">Done</button></div>
   </div>
+</div>
 
-  <!-- Screen 2: Cart Screen -->
-  <div id="cartScreen" class="bg-white hidden min-h-screen pb-16">
-    <div class="sticky top-12 z-20 bg-white border-b border-slate-100 px-4 py-3 flex items-center gap-3">
-      <button onclick="window.showScreen('catalogScreen')" type="button" class="font-extrabold text-base p-1">←</button>
-      <h2 class="text-sm font-bold">Your Cart</h2>
+<div id="pinMapModal" class="mb hidden" onclick="if(event.target===this)closeM('pinMapModal')">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Select location on map">
+    <div class="ph"><h3>Select your location</h3><button class="x" type="button" onclick="closeM('pinMapModal')" aria-label="Close">✕</button></div>
+    <div class="pb">
+      <div class="msearch">
+        <input type="text" id="mapSearchInput" placeholder="Search area or society" onkeydown="if(event.key==='Enter')searchMap()">
+        <button class="mgo" type="button" onclick="searchMap()">Search</button>
+        <button class="mgps" type="button" onclick="gpsMap()">GPS</button>
+      </div>
+      <div id="leafletPinMap"></div>
+      <div class="mpin">Selected pin: <b id="pinCoordsText">17.419000, 78.348900</b></div>
+      <div class="mpin" id="modalPinAddressText">Tap on the map or drag the pin to your building.</div>
     </div>
-    <main class="max-w-md mx-auto px-4 pt-3 space-y-4">
-      <div id="cartScreenItems" class="divide-y divide-slate-100"></div>
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs">
-        <div class="flex justify-between"><span>Item Total</span><span id="billItemTotal" class="font-bold">₹0</span></div>
-        <div class="flex justify-between"><span>Taxes & Equipment</span><span class="text-emerald-600 font-bold">FREE</span></div>
-        <div class="border-t pt-2 flex justify-between font-extrabold text-sm"><span>Total Amount</span><span id="billFinalAmount" class="text-[#5c3cd6]">₹0</span></div>
-      </div>
-      <button onclick="window.openAuth()" type="button" class="w-full bg-[#5c3cd6] text-white font-bold py-3.5 rounded-xl text-xs">Login / Sign up to proceed</button>
-    </main>
+    <div class="pf"><button type="button" onclick="confirmMap()">Use this location ✓</button></div>
   </div>
+</div>
 
-  <!-- Screen 3: Address Screen -->
-  <div id="addressScreen" class="bg-white hidden min-h-screen pb-20">
-    <div class="sticky top-12 z-20 bg-white border-b border-slate-100 px-4 py-3 flex items-center gap-3">
-      <button onclick="window.showScreen('cartScreen')" type="button" class="font-extrabold text-base p-1">←</button>
-      <h2 class="text-sm font-bold">Service Address & Schedule</h2>
+<div id="privacyModal" class="mb hidden" onclick="if(event.target===this)closeM('privacyModal')">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Privacy Policy">
+    <div class="ph"><h3>Privacy Policy</h3><button class="x" type="button" onclick="closeM('privacyModal')" aria-label="Close">✕</button></div>
+    <div class="pb legal">
+      <p><b>Effective date:</b> December 2026</p>
+      <p>At <b>Full Home Deep Cleaning Service</b> (owned by Hafizur Rahman Mazumder, Hyderabad; Udyam Reg. No. UDYAM-TS-09-0299602), we respect your privacy.</p>
+      <p><b>1. Information we collect:</b> When you call us, message us on WhatsApp or book a service, we only collect the details you give us, such as your name, phone number, address, map location and service needs.</p>
+      <p><b>2. How we use it:</b> Your details are used only to give quotes, schedule appointments and complete the cleaning at your home. We do not sell or share your personal details with third parties.</p>
+      <p><b>3. WhatsApp bookings:</b> When you confirm a booking, your details are placed into a WhatsApp message that you send to us yourself. Nothing is sent until you tap Send in WhatsApp.</p>
+      <p><b>4. Analytics &amp; advertising:</b> This website uses Google Analytics and Google Ads cookies to understand visits and improve our service. You can manage cookies in your browser settings.</p>
+      <p><b>5. Contact:</b> For privacy questions, email <a href="mailto:kayasuddinmazumder@gmail.com">kayasuddinmazumder@gmail.com</a> or call <a href="tel:+919908093964">+91 99080 93964</a>.</p>
     </div>
-    <main class="max-w-md mx-auto px-4 pt-4 space-y-3.5 text-xs">
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex justify-between">
-        <div><span class="text-[10px] text-slate-500 block">Verified Mobile</span><span id="displayVerifiedPhone" class="font-bold"></span></div>
-        <div class="text-right"><span class="text-[10px] text-slate-500 block">Payable</span><span id="addressBillTotal" class="font-black text-[#5c3cd6]"></span></div>
-      </div>
-
-      <div>
-        <label class="block text-[11px] font-bold text-slate-700 mb-1">Your Full Name *</label>
-        <input type="text" id="custName" placeholder="Enter your full name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Service Date</label>
-          <input type="date" id="custDate" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Arrival Time</label>
-          <select id="custSlot" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5">
-            <option value="08:00 AM">08:00 AM</option><option value="09:00 AM" selected>09:00 AM</option><option value="10:00 AM">10:00 AM</option><option value="12:00 PM">12:00 PM</option><option value="02:00 PM">02:00 PM</option><option value="04:00 PM">04:00 PM</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-[11px] font-bold text-slate-700 mb-1">Apartment / Society Name *</label>
-        <input type="text" id="custApt" placeholder="e.g. Aparna CyberOn / My Home Vihanga" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-900">
-      </div>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Block / Tower</label>
-          <input type="text" id="custBlock" placeholder="e.g. Block B / Tower 3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-900">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-700 mb-1">Door / Flat No. *</label>
-          <input type="text" id="custDoor" placeholder="e.g. Flat 402" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-semibold text-slate-900">
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between pt-1">
-        <span class="font-bold text-[11px] text-slate-700">GPS Location & Area *</span>
-        <button onclick="window.openMap()" type="button" class="text-[10px] font-bold text-[#5c3cd6] bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-full">📌 Pin on Map</button>
-      </div>
-      <textarea id="custAddr" rows="3" placeholder="Tap 'Pin on Map' or enter Area / Landmark" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"></textarea>
-
-      <button onclick="window.sendWhatsApp()" type="button" class="w-full bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-xs uppercase shadow-md">Confirm Booking via WhatsApp</button>
-    </main>
+    <div class="pf"><button type="button" onclick="closeM('privacyModal')">Close</button></div>
   </div>
+</div>
 
-  <!-- Map Modal -->
-  <div id="pinMapModal" class="fixed inset-0 z-50 bg-black/65 hidden flex-col justify-end">
-    <div class="bg-white rounded-t-3xl p-3 space-y-2.5 max-w-md mx-auto w-full text-xs">
-      <div class="flex justify-between items-center">
-        <h3 class="font-bold">Select Location on Map</h3>
-        <button onclick="document.getElementById('pinMapModal').classList.add('hidden')" type="button" class="w-6 h-6 rounded-full bg-slate-100 font-bold">✕</button>
-      </div>
-      <div class="flex gap-1.5">
-        <input type="text" id="mapSearchInput" placeholder="Search area..." class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5">
-        <button onclick="window.searchMap()" type="button" class="bg-slate-800 text-white font-bold px-3 py-1.5 rounded-xl">Search</button>
-        <button onclick="window.gpsMap()" type="button" class="bg-sky-50 text-sky-700 border border-sky-200 font-bold px-2.5 py-1.5 rounded-xl">📍 GPS</button>
-      </div>
-      <div id="leafletPinMap" class="w-full h-56 rounded-xl border border-slate-200"></div>
-      <div class="flex justify-between text-[10px]"><span>Selected Pin:</span><span id="pinCoordsText" class="font-bold text-[#5c3cd6]">17.419000, 78.348900</span></div>
-      <p id="modalPinAddressText" class="text-[10px] text-slate-500 truncate">Detecting GPS...</p>
-      <button onclick="window.confirmMap()" type="button" class="w-full bg-[#5c3cd6] text-white font-bold py-2.5 rounded-xl">Use Selected Location ✓</button>
+<div id="termsModal" class="mb hidden" onclick="if(event.target===this)closeM('termsModal')">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Terms and Conditions">
+    <div class="ph"><h3>Terms &amp; Conditions</h3><button class="x" type="button" onclick="closeM('termsModal')" aria-label="Close">✕</button></div>
+    <div class="pb legal">
+      <p><b>1. Service scope:</b> Each package covers the items listed under "What's included" on its details page, as confirmed on WhatsApp or phone before work starts.</p>
+      <p><b>2. Not included:</b> Items listed under "Not included / paid add-ons" (for example chimney inside cleaning, inside of fridge or microwave) are charged separately and quoted before work starts. Permanent paint marks, hard cement stains, rust, old sticker or gum marks and structural damage are excluded.</p>
+      <p><b>3. Pricing &amp; payment:</b> Prices shown on this website are final for the listed scope. No advance payment is required. Payment by cash or UPI is made after the work is completed and checked by you.</p>
+      <p><b>4. Free rework:</b> If any area within the booked scope is missed, tell us within 24 hours of the service and we will re-clean it free of charge.</p>
+      <p><b>5. Water &amp; electricity:</b> Please keep water and electricity supply available during the cleaning.</p>
+      <p><b>6. Rescheduling &amp; cancellation:</b> Please inform us at least 2 hours in advance to reschedule or cancel a confirmed booking.</p>
+      <p><b>7. Valuables:</b> Please keep cash, jewellery and other valuables safely locked before our team arrives.</p>
     </div>
+    <div class="pf"><button type="button" onclick="closeM('termsModal')">Close</button></div>
   </div>
+</div>
 
-  <!-- Scrollable Details Modal -->
-  <div id="detailsModalBackdrop" class="fixed inset-0 z-50 bg-black/60 hidden flex-col justify-end">
-    <div class="bg-white rounded-t-3xl max-w-md mx-auto w-full text-xs flex flex-col max-h-[82vh]">
-      <div class="flex justify-between items-center border-b px-4 py-3 shrink-0">
-        <h3 id="detailModalTitle" class="font-bold text-sm"></h3>
-        <button onclick="window.closeDetails()" type="button" class="w-7 h-7 rounded-full bg-slate-100 font-bold">✕</button>
-      </div>
-      <div id="detailScrollArea" class="p-4 space-y-3 overflow-y-auto flex-1">
-        <div class="flex justify-between items-center">
-          <span id="detailModalSubtitle" class="text-slate-500"></span>
-          <span id="detailModalPrice" class="font-black text-sm text-[#5c3cd6]"></span>
-        </div>
-        <div id="detailSectionsContainer" class="space-y-3"></div>
-      </div>
-      <div class="p-3 border-t shrink-0 bg-white">
-        <button onclick="window.closeDetails()" type="button" class="w-full bg-[#5c3cd6] text-white font-bold py-2.5 rounded-xl">Done</button>
-      </div>
-    </div>
-  </div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
-  <!-- Auth Modal -->
-  <div id="phoneAuthModal" class="fixed inset-0 z-50 bg-black/60 hidden flex-col justify-end">
-    <div class="bg-white rounded-t-3xl p-5 space-y-3 max-w-md mx-auto w-full text-xs">
-      <div class="flex justify-between items-center">
-        <h3 class="font-extrabold text-sm">Enter your phone number</h3>
-        <button onclick="window.closeAuth()" type="button" class="w-6 h-6 rounded-full bg-slate-100 font-bold">✕</button>
-      </div>
-      <input type="tel" id="sheetPhoneInput" maxlength="10" placeholder="10-digit mobile number" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold">
-      <div id="sheetOtpBlock" class="hidden space-y-2">
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-center">Code: <strong id="sheetCodeDisplay" class="text-base">----</strong></div>
-        <input type="tel" id="sheetOtpInput" maxlength="4" placeholder="Enter 4-digit code" class="w-full text-center bg-slate-50 border border-slate-300 rounded-xl py-2 font-black">
-      </div>
-      <button id="sheetContinueBtn" onclick="window.stepAuth()" type="button" class="w-full bg-[#5c3cd6] text-white font-bold py-3 rounded-xl">Continue</button>
-    </div>
-  </div>
+<script>
+{
+var BIZ = '919908093964';
+var U = 'https://images.unsplash.com/photo-', Q = '?auto=format&fit=crop&w=600&q=70';
+
+window.services = {
+  '1bhk_unf': { name: '1 BHK Unfurnished', price: 2499, sub: '1 Hall, 1 Kitchen, 1 Bath, 1 Balcony (empty flat)', cat: 'home', fur: false, img: '1600585154526-990dced4db0d', count: 0 },
+  '1bhk_fur': { name: '1 BHK Furnished', price: 3299, sub: '1 Hall, 1 Kitchen, 1 Bath, 1 Balcony (furnished)', cat: 'home', fur: true, img: '1600585154340-be6161a56a0c', count: 0 },
+  '2bhk_unf': { name: '2 BHK Unfurnished', price: 3299, sub: '2 Beds, Hall, Kitchen, 2 Baths, 2 Balconies (empty flat)', cat: 'home', fur: false, img: '1600566753190-17f0baa2a6c3', count: 0 },
+  '2bhk_fur': { name: '2 BHK Furnished', price: 4499, sub: '2 Beds, Hall, Kitchen, 2 Baths, 2 Balconies (furnished)', cat: 'home', fur: true, img: '1600210492486-724fe5c67fb0', count: 0 },
+  '3bhk_unf': { name: '3 BHK Unfurnished', price: 4499, sub: '3 Beds, Hall, Kitchen, 3 Baths, 3 Balconies (empty flat)', cat: 'home', fur: false, img: '1600607687939-ce8a6c25118c', count: 0 },
+  '3bhk_fur': { name: '3 BHK Furnished', price: 5499, sub: '3 Beds, Hall, Kitchen, 3 Baths, 3 Balconies (furnished)', cat: 'home', fur: true, img: '1616594039964-ae9021a400a0', count: 0 },
+  '4bhk_unf': { name: '4 BHK Unfurnished', price: 5999, sub: '4 Beds, Hall, Kitchen, 4 Baths, 4 Balconies (empty flat)', cat: 'home', fur: false, img: '1600585154526-990dced4db0d', count: 0 },
+  '4bhk_fur': { name: '4 BHK Furnished', price: 6999, sub: '4 Beds, Hall, Kitchen, 4 Baths, 4 Balconies (furnished)', cat: 'home', fur: true, img: '1555041469-a586c61ea9bc', count: 0 },
+  'villa_deep': { name: 'Independent Villa Deep Cleaning', price: 7500, rate: 5, sqFt: 1500, minSq: 500, sub: 'Multi-floor independent house / duplex villa', cat: 'villa', fur: true, img: '1613977257363-707ba9348227', count: 0 },
+  'kitchen': { name: 'Kitchen Deep Clean', price: 1499, unit: 'per kitchen', sub: 'Chimney outer & filters, stove, sink & tile degreasing', cat: 'single', img: '1556911220-e15b29be8c8f', count: 0 },
+  'bathroom': { name: 'Bathroom Deep Clean', price: 399, unit: 'per bathroom', uw: 'bathroom', uws: 'bathrooms', q: true, max: 8, sub: 'Tile descaling & commode deep wash', cat: 'single', img: '1585421514284-efb74c2b69ba', count: 0 },
+  'living': { name: 'Living Room & Sofa', price: 699, unit: 'full package', sub: 'Full living room clean + 1 sofa set shampoo (up to 5 seats)', cat: 'single', img: '1555041469-a586c61ea9bc', count: 0 },
+  'window': { name: 'Window Glass & Grill', price: 199, unit: 'per window', uw: 'window', uws: 'windows', q: true, max: 20, sub: 'Both-side glass, tracks, mesh & grill', cat: 'single', img: '1600585154526-990dced4db0d', count: 0 },
+  'addon_ceiling': { name: 'Ceiling dusting & cobweb cleaning', price: 199, unit: 'flat rate', sub: 'Wall-to-wall ceiling, corners & fan tops', cat: 'addon', img: '1513694203232-719a280e022f', count: 0 },
+  'addon_sofa': { name: 'Sofa wet shampooing', price: 149, unit: 'per seat', uw: 'seat', uws: 'seats', q: true, max: 15, sub: 'Foam shampoo & stain extraction, priced per seat', cat: 'addon', img: '1555041469-a586c61ea9bc', count: 0 },
+  'addon_balcony': { name: 'Extra balcony deep cleaning', price: 499, unit: 'per balcony', uw: 'balcony', uws: 'balconies', q: true, max: 6, sub: 'For balconies beyond your package, or a large utility area', cat: 'addon', img: '1584820927498-cfe5211fd8bf', count: 0 }
+};
+var S = window.services;
+var cur = 'catalogScreen';
+window.pinLat = 17.4190; window.pinLng = 78.3489; window.pinAddr = ''; window.pinned = false;
+window.mapObj = null; window.markerObj = null;
+
+function fmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function tomorrow() { var d = new Date(); d.setDate(d.getDate() + 1); return ymd(d); }
+function $(id) { return document.getElementById(id); }
+
+function toast(msg) {
+  var t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.add('hidden'); }, 3200);
+}
+window.toast = toast;
+
+function openLink(url) {
+  var a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+window.hasMainPackage = function () {
+  for (var k in S) if (S[k].cat !== 'addon' && S[k].count > 0) return true;
+  return false;
+};
+window.getTotal = function () {
+  var t = 0; for (var k in S) t += S[k].price * S[k].count; return t;
+};
+function lines() { return Object.keys(S).filter(function (k) { return S[k].count > 0; }); }
+function lineName(k) {
+  var s = S[k];
+  if (k === 'villa_deep') return s.name + ' (' + s.sqFt.toLocaleString('en-IN') + ' sq.ft)';
+  if (s.q) return s.name + ' × ' + s.count + ' ' + (s.count > 1 ? s.uws : s.uw);
+  return s.name;
+}
+
+function imgTag(s, tag) {
+  return '<img src="' + U + s.img + Q + '" alt="' + s.name + '" loading="lazy" onerror="this.remove()">' + (tag ? '<span class="tag">' + tag + '</span>' : '');
+}
+function card(k) {
+  var s = S[k];
+  var tag = s.cat === 'home' ? (s.fur ? 'Furnished' : 'Empty flat') : '';
+  var details = s.cat !== 'addon'
+    ? '<button type="button" class="more" onclick="openDetails(\'' + k + '\')">View details</button>' : '';
+  var pic = s.cat !== 'addon'
+    ? '<button type="button" class="pic" onclick="openDetails(\'' + k + '\')" aria-label="' + s.name + ' details">' + imgTag(s, tag) + '</button>'
+    : '<div class="pic" style="cursor:default">' + imgTag(s, '') + '</div>';
+  return '<div class="card">' + pic +
+    '<div class="cb"><h3>' + s.name + '</h3><div class="sub">' + s.sub + '</div>' + details +
+    '<div class="row"><span class="price">' + fmt(s.price) + (s.unit ? '<span class="unit">' + s.unit + '</span>' : (s.cat === 'home' ? '<span class="unit">full flat</span>' : '')) + '</span>' +
+    '<span id="ctl-' + k + '"></span></div></div></div>';
+}
+function renderCards() {
+  var home = [], single = [], add = [];
+  for (var k in S) {
+    if (S[k].cat === 'home') home.push(card(k));
+    else if (S[k].cat === 'single') single.push(card(k));
+    else if (S[k].cat === 'addon') add.push(card(k));
+  }
+  $('homeGrid').innerHTML = home.join('');
+  $('singleGrid').innerHTML = single.join('');
+  $('addonGrid').innerHTML = add.join('');
+}
+
+function ctl(k) {
+  var s = S[k];
+  if (s.cat === 'addon' && !window.hasMainPackage()) return '<span class="lock">Add a package first</span>';
+  if (s.q && s.count > 0) {
+    return '<span class="step"><button type="button" onclick="inc(\'' + k + '\',-1)" aria-label="Less">−</button><span>' + s.count + '</span><button type="button" onclick="inc(\'' + k + '\',1)" aria-label="More">+</button></span>';
+  }
+  if (s.count > 0) return '<button type="button" class="add on" onclick="toggleItem(\'' + k + '\')">Added ✓</button>';
+  return '<button type="button" class="add" onclick="toggleItem(\'' + k + '\')">' + (k === 'villa_deep' ? 'Add villa' : 'Add') + '</button>';
+}
+
+window.syncUI = function () {
+  if (!window.hasMainPackage()) for (var a in S) if (S[a].cat === 'addon') S[a].count = 0;
+  for (var k in S) { var el = $('ctl-' + k); if (el) el.innerHTML = ctl(k); }
+  var n = lines().length, tot = window.getTotal();
+  $('navCartCount').textContent = n;
+  $('billItemTotal').textContent = fmt(tot);
+  $('billFinalAmount').textContent = fmt(tot);
+  $('addressBillTotal').textContent = fmt(tot);
+  $('addrItemsText').textContent = n + (n === 1 ? ' item' : ' items') + ' · Pay after service';
+  renderBar(n, tot);
+};
+
+var PH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+var WA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.7-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0-.02-.42c-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.65c1.53.66 2.13.72 2.9.6.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>';
+var WA_HELLO = 'https://wa.me/' + BIZ + '?text=' + encodeURIComponent('Hello Full Home Deep Cleaning Service');
+
+function renderBar(n, tot) {
+  var box = $('bbarInner'), h = '';
+  var icons = '<a class="ic call" href="tel:+919908093964" aria-label="Call +91 99080 93964">' + PH + '</a>' +
+              '<a class="ic wa" href="' + WA_HELLO + '" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">' + WA + '</a>';
+  if (cur === 'catalogScreen') {
+    if (n === 0) {
+      h = '<a class="wide call" href="tel:+919908093964">' + PH + 'Call Now</a>' +
+          '<a class="wide wa" href="' + WA_HELLO + '" target="_blank" rel="noopener">' + WA + 'WhatsApp</a>';
+    } else {
+      h = icons + '<button type="button" class="bmain" onclick="openCart()"><span class="t">' + fmt(tot) + '<small>' + n + (n === 1 ? ' item' : ' items') + ' selected</small></span><span>View cart →</span></button>';
+    }
+  } else if (cur === 'cartScreen') {
+    h = icons + '<button type="button" class="bmain" onclick="goAddress()"><span class="t">' + fmt(tot) + '<small>Pay after service</small></span><span>Continue →</span></button>';
+  } else {
+    h = icons + '<button type="button" class="bmain wa" onclick="sendWhatsApp()">Confirm on WhatsApp</button>';
+  }
+  box.innerHTML = h;
+}
+
+window.toggleItem = function (k) {
+  var s = S[k]; if (!s) return;
+  if (s.cat === 'addon' && !window.hasMainPackage()) { toast('Please add a package or service first.'); return; }
+  s.count = s.count > 0 ? 0 : 1;
+  if (s.count) toast(s.name + ' added');
+  window.syncUI();
+  if (cur === 'cartScreen') window.renderCart();
+};
+window.inc = function (k, d) {
+  var s = S[k]; if (!s) return;
+  s.count = Math.max(0, Math.min(s.max || 1, s.count + d));
+  if (d > 0 && s.count === s.max) toast('Maximum ' + s.max + ' ' + s.uws + '. Need more? Message us on WhatsApp.');
+  window.syncUI();
+  if (cur === 'cartScreen') window.renderCart();
+};
+
+// Villa calculator: live update on every change
+window.updateVilla = function (val) {
+  var v = S.villa_deep, raw = parseInt(val, 10) || 0;
+  var sq = Math.max(v.minSq, Math.min(20000, raw));
+  v.sqFt = sq; v.price = sq * v.rate;
+  $('price-display-villa_deep').textContent = fmt(v.price);
+  $('villaCalc').textContent = (raw < v.minSq ? 'Minimum ' + v.minSq + ' sq.ft · ' : '') +
+    sq.toLocaleString('en-IN') + ' sq.ft × ₹' + v.rate + ' = ' + fmt(v.price);
+  window.syncUI();
+  if (cur === 'cartScreen') window.renderCart();
+};
+window.fixVilla = function () { var i = $('villaSq'); i.value = S.villa_deep.sqFt; window.updateVilla(i.value); };
+window.stepVilla = function (d) { var i = $('villaSq'); i.value = Math.max(500, Math.min(20000, (parseInt(i.value, 10) || 500) + d)); window.updateVilla(i.value); };
+
+window.goAbout = function () { window.showScreen('catalogScreen'); setTimeout(function () { $('aboutSection').scrollIntoView({ behavior: 'smooth' }); }, 30); };
+
+window.showScreen = function (id) {
+  ['catalogScreen', 'cartScreen', 'addressScreen'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
+  cur = id; window.scrollTo(0, 0); window.syncUI();
+};
+
+window.openCart = function () {
+  if (!lines().length) { toast('Please add at least 1 service first.'); return; }
+  window.renderCart(); window.showScreen('cartScreen');
+};
+
+window.renderCart = function () {
+  var ks = lines();
+  if (!ks.length) { window.showScreen('catalogScreen'); return; }
+  $('cartScreenItems').innerHTML = ks.map(function (k) {
+    var s = S[k], right;
+    if (s.q) right = '<span class="step"><button type="button" onclick="inc(\'' + k + '\',-1)" aria-label="Less">−</button><span>' + s.count + '</span><button type="button" onclick="inc(\'' + k + '\',1)" aria-label="More">+</button></span>';
+    else right = '<button type="button" class="rm" onclick="toggleItem(\'' + k + '\')">Remove</button>';
+    var extra = k === 'villa_deep' ? '<button type="button" class="chg" onclick="showScreen(\'catalogScreen\')">Change area</button>' : '';
+    var unit = s.q ? fmt(s.price) + ' ' + s.unit : (k === 'villa_deep' ? '₹' + s.rate + ' per sq.ft' : s.sub);
+    return '<div class="ci"><div><h4>' + lineName(k) + '</h4><div class="sub">' + unit + '</div>' + extra + '</div>' +
+      '<div class="r"><b>' + fmt(s.price * s.count) + '</b>' + right + '</div></div>';
+  }).join('');
+  window.syncUI();
+};
+
+// Details: What's included + Not included / paid add-ons
+var NOT_HOME = [
+  'Chimney inside deep cleaning (motor & duct): paid add-on',
+  'Inside of fridge, microwave & oven: paid add-on',
+  'Very old or heavy hard-water stains: we reduce them as much as possible, full removal is not guaranteed',
+  'Paint, cement, rust and old sticker or gum marks',
+  'Shifting heavy furniture or appliances'
+];
+function scope(k) {
+  var s = S[k], im = function (id) { return U + id + Q; };
+  if (k === 'kitchen') return {
+    secs: [{ t: 'Kitchen deep cleaning', img: im('1556911220-e15b29be8c8f'), items: ['Chimney outer hood, filters & exhaust fan degreasing', 'Gas stove, burners, countertop & wall tiles oil-stain removal', 'Sink descaling, tap polishing & drain sanitisation', 'Inside & outside of kitchen cabinets, machine floor scrubbing'] }],
+    not: ['Chimney inside deep cleaning (motor & duct): paid add-on', 'Inside of fridge, microwave & oven: paid add-on', 'Very old burnt or hard-water stains: reduced, full removal not guaranteed']
+  };
+  if (k === 'bathroom') return {
+    secs: [{ t: 'Bathroom deep cleaning (per bathroom)', img: im('1585421514284-efb74c2b69ba'), items: ['Wall & floor tiles hard-water scale & yellow-stain removal', 'Commode, washbasin & shower area deep sanitisation', 'Taps, shower head & mirror polishing', 'Exhaust fan, window louvres & door wiping'] }],
+    not: ['Very old or heavy hard-water stains: reduced as much as possible, full removal not guaranteed', 'Broken tiles, rust and cement marks', 'Plumbing or geyser repairs']
+  };
+  if (k === 'living') return {
+    secs: [{ t: 'Living room & sofa (full package)', img: im('1555041469-a586c61ea9bc'), items: ['One fabric sofa set, up to 5 seats: dry vacuum + wet foam shampoo & stain extraction', 'Dry vacuuming of cushions & curtains', 'TV unit, centre table, fans & cobweb dusting', 'Rotary machine floor scrubbing & polishing'] }],
+    not: ['Extra sofa seats beyond 5: ₹149 per seat add-on', 'Carpet, rug & mattress shampooing', 'Leather sofa conditioning'],
+    note: 'Only need the sofa? Choose any package and add "Sofa wet shampooing" at ₹149 per seat instead.'
+  };
+  if (k === 'window') return {
+    secs: [{ t: 'Window glass & grill (per window)', img: im('1600585154526-990dced4db0d'), items: ['Sliding track vacuuming & mud/dust removal', 'Mosquito mesh washing & both-side glass squeegee cleaning', 'Safety grill & window sill wet wiping'] }],
+    not: ['Outside glass on high floors that cannot be reached safely from inside', 'Paint and cement marks on glass']
+  };
+  var living = s.fur
+    ? ['Single-disc rotary machine floor scrubbing & buffing', 'Dry vacuuming of sofas, mattresses, pillows & curtains', 'Outside wiping of wardrobes, beds, TV unit & furniture', 'Fans, AC outer body, lights & cobweb removal']
+    : ['Industrial single-disc rotary machine floor scrubbing', 'Inside & outside cleaning of all living room & bedroom cupboards', 'Fans, lights, switchboards & cobweb removal'];
+  var secs = [
+    { t: 'Living room & bedrooms', img: im(s.fur ? '1555041469-a586c61ea9bc' : '1600585154526-990dced4db0d'), items: living },
+    { t: 'Kitchen', img: im('1556911220-e15b29be8c8f'), items: ['Chimney outer, stove, countertop & wall tiles degreasing', 'Inside & outside of kitchen cabinets, sink descaling', 'Machine floor scrubbing & cobweb removal'] },
+    { t: 'Bathrooms, balconies & windows', img: im('1585421514284-efb74c2b69ba'), items: ['Bathroom tiles hard-water descaling, commode wash & tap polishing', 'Balcony floor scrubbing, railing & utility washing', 'Windows, sliding tracks, mosquito mesh & safety grill cleaning'] }
+  ];
+  if (k === 'villa_deep') secs.splice(1, 0, { t: 'Staircase & all floors', img: im('1613977257363-707ba9348227'), items: ['Every floor of the built-up area you entered', 'Staircase steps, railings & landing areas', 'Main door, entrance & sit-out wiping'] });
+  var not = NOT_HOME.slice();
+  if (s.fur) not.unshift('Wardrobe & cupboard interiors (available on request, discuss on call)');
+  if (s.fur) not.push('Sofa wet shampooing: ₹149 per seat add-on (dry vacuuming is included)');
+  if (k === 'villa_deep') not.push('Terrace, garden & outdoor area cleaning: ask for a quote');
+  return { secs: secs, not: not };
+}
+
+window.openDetails = function (key) {
+  var s = S[key]; if (!s) return;
+  var sc = scope(key);
+  $('detailModalTitle').textContent = s.name;
+  $('detailModalSubtitle').textContent = s.sub;
+  $('detailModalPrice').innerHTML = fmt(s.price) + '<span class="unit">' + (key === 'villa_deep' ? s.sqFt.toLocaleString('en-IN') + ' sq.ft × ₹' + s.rate : (s.unit || 'full flat')) + '</span>';
+  var h = sc.secs.map(function (sec) {
+    return '<div class="box ok"><div class="pic">' + '<img src="' + sec.img + '" alt="" loading="lazy" onerror="this.remove()"></div><div class="in"><h4>✓ ' + sec.t + '</h4><ul>' +
+      sec.items.map(function (it) { return '<li><i>✓</i><span>' + it + '</span></li>'; }).join('') + '</ul></div></div>';
+  }).join('');
+  h = '<b style="font-size:15px">What\'s included</b>' + h;
+  h += '<div class="box no"><div class="in"><h4>Not included / paid add-ons</h4><ul>' +
+    sc.not.map(function (it) { return '<li><i>✕</i><span>' + it + '</span></li>'; }).join('') + '</ul></div></div>';
+  if (sc.note) h += '<div class="warn">' + sc.note + '</div>';
+  h += '<div class="warn">Paid add-ons are quoted on call or WhatsApp before work starts. You never pay for anything you did not approve.</div>';
+  $('detailSectionsContainer').innerHTML = h;
+  var b = $('detailAddBtn');
+  if (S[key].count > 0) { b.textContent = 'Added to cart ✓  Done'; b.onclick = function () { closeM('detailsModalBackdrop'); }; }
+  else { b.textContent = 'Add to cart · ' + fmt(s.price); b.onclick = function () { window.toggleItem(key); closeM('detailsModalBackdrop'); }; }
+  $('detailScrollArea').scrollTop = 0;
+  openM('detailsModalBackdrop');
+};
+window.closeDetails = function () { closeM('detailsModalBackdrop'); };
+
+window.openM = function (id) { $(id).classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
+window.closeM = function (id) { $(id).classList.add('hidden'); document.body.style.overflow = ''; };
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') ['detailsModalBackdrop', 'pinMapModal', 'privacyModal', 'termsModal'].forEach(function (m) { if (!$(m).classList.contains('hidden')) closeM(m); });
+});
+
+// Checkout: no login / OTP. Cart -> Address -> WhatsApp
+window.goAddress = function () {
+  if (!lines().length) { window.showScreen('catalogScreen'); return; }
+  var dp = $('custDate'), t = tomorrow();
+  dp.min = t; if (!dp.value || dp.value < t) dp.value = t;
+  window.showScreen('addressScreen');
+};
+
+// Map (Leaflet loads only when needed, so the page opens faster)
+function loadLeaflet(cb) {
+  if (window.L) return cb();
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+  var js = document.createElement('script'); js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  js.onload = cb; js.onerror = function () { $('modalPinAddressText').textContent = 'Map could not load. Please type your area / landmark instead.'; };
+  document.head.appendChild(js);
+}
+window.openMap = function () {
+  openM('pinMapModal');
+  $('modalPinAddressText').textContent = 'Loading map...';
+  loadLeaflet(function () {
+    setTimeout(function () {
+      if (!window.mapObj) {
+        window.mapObj = L.map('leafletPinMap').setView([window.pinLat, window.pinLng], 16);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(window.mapObj);
+        var icon = L.divIcon({ className: '', html: '<div class="pin-ic"></div>', iconSize: [26, 26], iconAnchor: [13, 26] });
+        window.markerObj = L.marker([window.pinLat, window.pinLng], { draggable: true, icon: icon }).addTo(window.mapObj);
+        window.mapObj.on('click', function (e) { window.setPin(e.latlng.lat, e.latlng.lng); });
+        window.markerObj.on('dragend', function (e) { var p = e.target.getLatLng(); window.setPin(p.lat, p.lng); });
+      } else window.mapObj.invalidateSize();
+      if (!window.pinned) window.gpsMap(); else $('modalPinAddressText').textContent = window.pinAddr || 'Drag the pin to adjust.';
+    }, 120);
+  });
+};
+window.setPin = function (lat, lng) {
+  window.pinLat = lat; window.pinLng = lng;
+  if (window.mapObj && window.markerObj) { window.mapObj.setView([lat, lng], 17); window.markerObj.setLatLng([lat, lng]); }
+  $('pinCoordsText').textContent = lat.toFixed(6) + ', ' + lng.toFixed(6);
+  window.pinAddr = '';
+  fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng)
+    .then(function (r) { return r.json(); })
+    .then(function (d) { window.pinAddr = (d && d.display_name) || ''; $('modalPinAddressText').textContent = window.pinAddr || 'Pin set.'; })
+    .catch(function () { $('modalPinAddressText').textContent = 'Pin set. Address name not available.'; });
+};
+window.gpsMap = function () {
+  if (!navigator.geolocation) { $('modalPinAddressText').textContent = 'GPS not available. Tap on the map or search your area.'; return; }
+  $('modalPinAddressText').textContent = 'Detecting your GPS location...';
+  navigator.geolocation.getCurrentPosition(function (p) { window.setPin(p.coords.latitude, p.coords.longitude); },
+    function () { $('modalPinAddressText').textContent = 'Could not get GPS. Tap on the map or search your area.'; },
+    { enableHighAccuracy: true, timeout: 8000 });
+};
+window.searchMap = function () {
+  var q = $('mapSearchInput').value.trim(); if (!q) return;
+  if (!/hyderabad/i.test(q)) q += ', Hyderabad';
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.length) window.setPin(parseFloat(d[0].lat), parseFloat(d[0].lon)); else toast('Location not found. Try a nearby landmark.'); })
+    .catch(function () { toast('Search not available right now.'); });
+};
+function mapsLink() { return 'https://www.google.com/maps?q=' + window.pinLat.toFixed(6) + ',' + window.pinLng.toFixed(6); }
+window.confirmMap = function () {
+  window.pinned = true;
+  var info = $('pinInfo'); info.classList.remove('hidden');
+  info.textContent = '📍 Location pinned ✓ (' + window.pinLat.toFixed(5) + ', ' + window.pinLng.toFixed(5) + ')';
+  var box = $('custAddr'); if (!box.value.trim() && window.pinAddr) box.value = window.pinAddr;
+  box.classList.remove('err');
+  closeM('pinMapModal');
+  if (!$('custApt').value) $('custApt').focus();
+};
+
+function bad(id, msg) { var el = $(id); el.classList.add('err'); el.focus(); toast(msg); return false; }
+document.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('err'); });
+
+window.sendWhatsApp = function () {
+  var v = function (id) { return $(id).value.trim(); };
+  var name = v('custName'), phone = v('custPhone').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''),
+      date = v('custDate'), slot = v('custSlot'), apt = v('custApt'), block = v('custBlock'), door = v('custDoor'), addr = v('custAddr');
+  if (!lines().length) { toast('Your cart is empty.'); window.showScreen('catalogScreen'); return; }
+  if (!name) return bad('custName', 'Please enter your full name.');
+  if (!/^[6-9]\d{9}$/.test(phone)) return bad('custPhone', 'Please enter a valid 10-digit mobile number.');
+  if (!date || date < tomorrow()) return bad('custDate', 'Please choose a date from tomorrow onwards.');
+  if (!apt) return bad('custApt', 'Please enter your apartment / society name.');
+  if (!door) return bad('custDoor', 'Please enter your flat / door number.');
+  if (!window.pinned && !addr) return bad('custAddr', 'Please pin your location or enter your area / landmark.');
+
+  var p = date.split('-'), dObj = new Date(+p[0], +p[1] - 1, +p[2]);
+  var dTxt = dObj.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  var items = lines().map(function (k) { return '• ' + lineName(k) + ' – ' + fmt(S[k].price * S[k].count); });
+  var msg = '*New Booking – Full Home Deep Cleaning Service*\n\n' +
+    '👤 *Name:* ' + name + '\n' +
+    '📱 *Mobile:* +91 ' + phone + '\n\n' +
+    '🧹 *Services:*\n' + items.join('\n') + '\n\n' +
+    '💰 *Total:* ' + fmt(window.getTotal()) + ' (pay after service)\n' +
+    '📅 *Date:* ' + dTxt + '\n' +
+    '⏰ *Time slot:* ' + slot + '\n\n' +
+    '🏢 *Apartment:* ' + apt + '\n' +
+    '🏗️ *Block / Tower:* ' + (block || 'N/A') + '\n' +
+    '🚪 *Flat / Door No.:* ' + door + '\n' +
+    (window.pinned ? '📍 *Pinned location:* ' + mapsLink() + '\n' : '') +
+    (addr ? '🗺️ *Area / Landmark:* ' + addr : '');
+  openLink('https://wa.me/' + BIZ + '?text=' + encodeURIComponent(msg));
+  toast('Opening WhatsApp… tap Send to confirm your booking.');
+};
+
+// Start
+renderCards();
+window.updateVilla($('villaSq').value);
+window.syncUI();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
