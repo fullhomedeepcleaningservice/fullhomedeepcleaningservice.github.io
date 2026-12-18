@@ -804,6 +804,57 @@ window.sendWhatsApp = function() {
     
   </div>
 </section>
+<!-- Legal Footer (Privacy Policy & Terms & Conditions) -->
+<footer class="mt-6 pb-20 px-3 max-w-xl mx-auto text-center">
+  <div class="border-t border-slate-200 pt-4">
+    <p class="text-[11px] font-bold text-slate-700">© 2026 Full Home Deep Cleaning Service</p>
+    <p class="text-[10px] text-slate-500 mt-0.5">Nanakramguda, Financial District, Hyderabad • +91 99080 93964</p>
+    
+    <div class="flex items-center justify-center gap-3 mt-2.5 text-[11px] font-semibold text-blue-600">
+      <button type="button" onclick="document.getElementById('privacyModal').classList.remove('hidden')" class="hover:underline">Privacy Policy</button>
+      <span class="text-slate-300">|</span>
+      <button type="button" onclick="document.getElementById('termsModal').classList.remove('hidden')" class="hover:underline">Terms &amp; Conditions</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Privacy Policy Modal -->
+<div id="privacyModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto p-5 text-left shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
+      <h3 class="text-sm font-extrabold text-slate-900">Privacy Policy</h3>
+      <button type="button" onclick="document.getElementById('privacyModal').classList.add('hidden')" class="text-slate-500 font-bold text-lg leading-none">&times;</button>
+    </div>
+    <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+      <p><strong>Effective Date:</strong> December 2026</p>
+      <p>At <strong>Full Home Deep Cleaning Service</strong> (owned by Hafizur Rahman Mazumder, Hyderabad), we respect your privacy.</p>
+      <p><strong>1. Information We Collect:</strong> When you call, message us on WhatsApp, or book a service, we only collect the details you voluntarily provide (such as your name, phone number, address/location, and service requirements).</p>
+      <p><strong>2. How We Use Information:</strong> Your information is used strictly to provide quotes, schedule appointments, and complete cleaning services at your premises. We do not sell or share your personal details with third parties.</p>
+      <p><strong>3. Analytics &amp; Advertising:</strong> This website uses Google Analytics and Google Ads tracking cookies to understand site visits and improve our service visibility. You can manage cookie preferences in your browser settings.</p>
+      <p><strong>4. Contact Us:</strong> For any privacy-related questions, contact us at <a href="mailto:kayasuddinmazumder@gmail.com" class="text-blue-600 font-medium">kayasuddinmazumder@gmail.com</a> or call <a href="tel:+919908093964" class="text-blue-600 font-medium">+91 99080 93964</a>.</p>
+    </div>
+    <button type="button" onclick="document.getElementById('privacyModal').classList.add('hidden')" class="mt-4 w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Close</button>
+  </div>
+</div>
+
+<!-- Terms & Conditions Modal -->
+<div id="termsModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full max-h-[80vh] overflow-y-auto p-5 text-left shadow-xl">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
+      <h3 class="text-sm font-extrabold text-slate-900">Terms &amp; Conditions</h3>
+      <button type="button" onclick="document.getElementById('termsModal').classList.add('hidden')" class="text-slate-500 font-bold text-lg leading-none">&times;</button>
+    </div>
+    <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+      <p><strong>1. Service Scope:</strong> Deep cleaning covers standard dusting, scrubbing, vacuuming, kitchen degreasing, and bathroom cleaning as confirmed on WhatsApp or phone before starting work.</p>
+      <p><strong>2. Exclusions:</strong> Permanent paint marks, hard cement stains, rust, old sticker/gum stains, and structural damage are generally excluded from standard packages unless discussed and quoted separately.</p>
+      <p><strong>3. Pricing &amp; Payment:</strong> Quotes depend on property size, condition, travel distance within Hyderabad, and labor requirements. We operate on a <strong>Cash After Service</strong> model (payment upon completion and inspection).</p>
+      <p><strong>4. Water &amp; Electricity:</strong> Customers are requested to provide continuous electricity and water supply at the site during the cleaning process.</p>
+      <p><strong>5. Scheduling &amp; Cancellations:</strong> Please inform us at least 2 hours in advance if you need to reschedule or cancel a confirmed booking.</p>
+      <p><strong>6. Valuables:</strong> Customers are advised to keep cash, jewelry, and sensitive personal valuables safely secured before our team arrives.</p>
+    </div>
+    <button type="button" onclick="document.getElementById('termsModal').classList.add('hidden')" class="mt-4 w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Close</button>
+  </div>
+</div>
 
 
   <!-- Fixed Bottom Cart Bar -->
