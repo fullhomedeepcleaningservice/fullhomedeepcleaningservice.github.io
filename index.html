@@ -1194,7 +1194,21 @@ window.sendWhatsApp = function () {
     '🚪 *Flat / Door No.:* ' + door + '\n' +
     (window.pinned ? '📍 *Pinned location:* ' + mapsLink() + '\n' : '') +
     (addr ? '🗺️ *Area / Landmark:* ' + addr : '');
-  addBooking(phone);
+  addBooking(phone);if (typeof saveNewBooking === 'function') {
+  var svcList = items.join(', ');
+  var fullLoc = apt + (block ? ', ' + block : '') + (door ? ', ' + door : '') + (addr ? ', ' + addr : '');
+  var time24 = slot;
+  var m = String(slot).match(/(\d{1,2}):?(\d{2})?\s*(AM|PM)/i);
+  if (m) {
+    var hh = parseInt(m[1], 10);
+    var mm = m[2] || '00';
+    if (m[3].toUpperCase() === 'PM' && hh < 12) hh += 12;
+    if (m[3].toUpperCase() === 'AM' && hh === 12) hh = 0;
+    time24 = (hh < 10 ? '0' : '') + hh + ':' + mm;
+  }
+  saveNewBooking(name, svcList, date, time24, phone, fullLoc);
+}
+
   openLink('https://wa.me/' + BIZ + '?text=' + encodeURIComponent(msg));
   toast('Opening WhatsApp… tap Send to confirm your booking.');
 };
