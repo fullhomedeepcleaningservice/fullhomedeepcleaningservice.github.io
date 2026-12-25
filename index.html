@@ -1267,10 +1267,158 @@ updateEarliest();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script src="photos.js?v=1" async onerror="var g=document.getElementById('gallery');if(g)g.style.display='none'"></script>
+<style>
+  #fhProfileBtn {
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 9998;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  #fhProfileBtn svg {
+    width: 22px;
+    height: 22px;
+    fill: #222222;
+  }
+  #fhProfileModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #ffffff;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-y: auto;
+  }
+  .uc-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fff;
+    position: sticky;
+    top: 0;
+  }
+  .uc-back-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #222;
+    cursor: pointer;
+    padding: 0 12px 0 0;
+    line-height: 1;
+  }
+  .uc-header-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+  }
+  .uc-body {
+    padding: 20px 16px;
+    flex: 1;
+  }
+  .uc-user-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111;
+    margin: 0 0 4px 0;
+  }
+  .uc-user-phone {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 22px 0;
+  }
+  .uc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .uc-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    text-decoration: none;
+    display: block;
+  }
+  .uc-card-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .uc-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111;
+    margin: 0;
+  }
+  .uc-booking-box {
+    background: #fafafa;
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 10px;
+  }
+  .uc-booking-box h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #111;
+  }
+  .uc-detail-row {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.4;
+  }
+  .uc-cancel-btn {
+    width: 100%;
+    background: #e53935;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 14px;
+  }
+  .uc-footer {
+    padding: 16px;
+    border-top: 1px solid #f0f0f0;
+    background: #fff;
+  }
+  .uc-logout-btn {
+    width: 100%;
+    background: #ffffff;
+    color: #c62828;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
 <script>
 const WORKER_URL = "https://fullhome-whatsapp.fullhomedeepcleanings.workers.dev";
-const LOGIN_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
-const CANCEL_LIMIT_MS = 6 * 60 * 60 * 1000;    // 6 hours before service
+const LOGIN_DURATION_MS = 24 * 60 * 60 * 1000;
+const CANCEL_LIMIT_MS = 6 * 60 * 60 * 1000;
 
 function saveCustomerLogin(phone) {
   const session = { phone: phone, loginTime: Date.now() };
@@ -1283,6 +1431,7 @@ function customerLogout() {
   localStorage.removeItem("fh_customer_session");
   if (typeof window.isAuth !== "undefined") window.isAuth = false;
   if (typeof window.userPhone !== "undefined") window.userPhone = "";
+  closeProfileModal();
   checkLoginAndShowBooking();
   alert("You have been logged out successfully.");
 }
@@ -1304,59 +1453,126 @@ function saveNewBooking(name, service, date, time, phone, location) {
 function canCancelBooking(bookingDate, bookingTime) {
   if (!bookingDate) return false;
   const serviceDateTime = new Date(`${bookingDate}T${bookingTime || "09:00"}:00`).getTime();
-  const now = Date.now();
-  return (serviceDateTime - now) >= CANCEL_LIMIT_MS;
+  return (serviceDateTime - Date.now()) >= CANCEL_LIMIT_MS;
+}
+
+function openProfileModal() {
+  const modal = document.getElementById("fhProfileModal");
+  if (modal) {
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+}
+
+function closeProfileModal() {
+  const modal = document.getElementById("fhProfileModal");
+  if (modal) {
+    modal.style.display = "none";
+    document.body.style.overflow = "";
+  }
+}
+
+function toggleBookingsView() {
+  const box = document.getElementById("ucBookingsSection");
+  if (!box) return;
+  box.style.display = box.style.display === "none" ? "block" : "none";
 }
 
 function checkLoginAndShowBooking() {
   const sessionData = localStorage.getItem("fh_customer_session");
-  const bookingCard = document.getElementById("myBookingCard");
-  if (!bookingCard) return;
+  let profileBtn = document.getElementById("fhProfileBtn");
+  let modal = document.getElementById("fhProfileModal");
+
+  const oldCard = document.getElementById("myBookingCard");
+  if (oldCard) oldCard.style.display = "none";
 
   if (!sessionData) {
-    bookingCard.style.display = "none";
+    if (profileBtn) profileBtn.remove();
+    if (modal) modal.remove();
     return;
   }
 
   const session = JSON.parse(sessionData);
   if (Date.now() - session.loginTime > LOGIN_DURATION_MS) {
     localStorage.removeItem("fh_customer_session");
-    bookingCard.style.display = "none";
+    if (profileBtn) profileBtn.remove();
+    if (modal) modal.remove();
     return;
   }
 
+  if (!profileBtn) {
+    profileBtn = document.createElement("button");
+    profileBtn.id = "fhProfileBtn";
+    profileBtn.setAttribute("aria-label", "My Profile");
+    profileBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`;
+    profileBtn.onclick = openProfileModal;
+    document.body.appendChild(profileBtn);
+  }
+
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "fhProfileModal";
+    document.body.appendChild(modal);
+  }
+
   const bookingData = localStorage.getItem("fh_latest_booking");
-  bookingCard.style.display = "block";
+  const booking = bookingData ? JSON.parse(bookingData) : null;
+  const userName = (booking && booking.name) ? booking.name : "My Account";
+  let bookingDetailsHtml = "";
 
-  if (bookingData) {
-    const booking = JSON.parse(bookingData);
+  if (booking) {
     const allowCancel = canCancelBooking(booking.date, booking.time);
-
-    bookingCard.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">My Booking</h3>
-        <button onclick="customerLogout()" style="background:#555; color:#fff; padding:6px 12px; border:none; border-radius:6px; cursor:pointer; font-size:13px;">Logout</button>
+    bookingDetailsHtml = `
+      <div class="uc-booking-box">
+        <h4>Active Booking</h4>
+        <p class="uc-detail-row"><strong>Service:</strong> ${booking.service}</p>
+        <p class="uc-detail-row"><strong>Date & Time:</strong> ${booking.date} at ${booking.time}</p>
+        <p class="uc-detail-row"><strong>Location:</strong> ${booking.location}</p>
+        ${allowCancel
+          ? `<button class="uc-cancel-btn" onclick="cancelMyBooking()">Cancel Booking</button>
+             <p style="font-size:12px; color:#666; text-align:center; margin:6px 0 0 0;">*Online cancellation allowed at least 6 hours before service.</p>`
+          : `<p style="color:#d32f2f; font-weight:600; font-size:13px; margin:12px 0 4px 0;">Online cancellation window closed (less than 6 hours remaining).</p>
+             <p style="font-size:13px; margin:0;">Call or WhatsApp: <a href="https://wa.me/919908093964" style="color:#075e54; font-weight:600;">9908093964</a></p>`
+        }
       </div>
-      <p style="margin:4px 0;"><strong>Name:</strong> ${booking.name}</p>
-      <p style="margin:4px 0;"><strong>Mobile:</strong> +91 ${session.phone}</p>
-      <p style="margin:4px 0;"><strong>Service:</strong> ${booking.service}</p>
-      <p style="margin:4px 0;"><strong>Date & Time:</strong> ${booking.date} at ${booking.time}</p>
-      <p style="margin:4px 0 12px 0;"><strong>Location:</strong> ${booking.location}</p>
-      ${allowCancel 
-        ? `<button onclick="cancelMyBooking()" style="background:#e53935;color:#fff;padding:10px 16px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Cancel Booking</button>
-           <p style="font-size:12px;color:#555;margin-top:6px;">*You can cancel online at least 6 hours before service. You will stay logged in for 24 hours.</p>` 
-        : `<p style="color:#d32f2f;font-weight:bold;margin-bottom:4px;">Online cancellation window closed (less than 6 hours remaining).</p>
-           <p style="font-size:13px;margin-top:0;">For urgent changes, call or WhatsApp: <a href="https://wa.me/919908093964" style="color:#075e54;font-weight:bold;">9908093964</a></p>`
-      }
     `;
   } else {
-    bookingCard.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <p style="margin:0; font-size:14px;">Logged in as <strong>+91 ${session.phone}</strong> (No active booking found)</p>
-        <button onclick="customerLogout()" style="background:#555; color:#fff; padding:6px 12px; border:none; border-radius:6px; cursor:pointer; font-size:13px;">Logout</button>
+    bookingDetailsHtml = `
+      <div class="uc-booking-box" style="text-align:center; color:#666;">
+        No active booking found.
       </div>
     `;
   }
+
+  modal.innerHTML = `
+    <div class="uc-header">
+      <button class="uc-back-btn" onclick="closeProfileModal()" aria-label="Back">&larr;</button>
+      <h3 class="uc-header-title">Profile</h3>
+    </div>
+    <div class="uc-body">
+      <h2 class="uc-user-name">${userName}</h2>
+      <p class="uc-user-phone">+91 ${session.phone}</p>
+
+      <div class="uc-grid">
+        <button class="uc-card" onclick="toggleBookingsView()">
+          <span class="uc-card-icon">📋</span>
+          <p class="uc-card-title">My bookings</p>
+        </button>
+        <a class="uc-card" href="https://wa.me/919908093964" target="_blank" rel="noopener">
+          <span class="uc-card-icon">🎧</span>
+          <p class="uc-card-title">Help & support</p>
+        </a>
+      </div>
+
+      <div id="ucBookingsSection" style="display:block;">
+        ${bookingDetailsHtml}
+      </div>
+    </div>
+    <div class="uc-footer">
+      <button class="uc-logout-btn" onclick="customerLogout()">Logout</button>
+      <p style="font-size:11px; color:#888; text-align:center; margin:8px 0 0 0;">Auto-logout after 24 hours.</p>
+    </div>
+  `;
 }
 
 async function cancelMyBooking() {
