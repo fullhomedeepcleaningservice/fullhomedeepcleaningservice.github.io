@@ -284,6 +284,7 @@ main.wrap{padding-top:18px;padding-bottom:10px}
       <div class="stp"><b class="n">3</b><div><h3>Confirm on WhatsApp</h3><p>Your booking details are filled in for you. Tap Send, and pay after the work is done.</p></div></div>
     </div>
   </section>
+<div id="myBookingCard" style="display:none; background:#fff; border:1px solid #ddd; border-radius:8px; padding:16px; margin:15px auto; max-width:900px; box-shadow:0 2px 6px rgba(0,0,0,0.08);"></div>
 
 <style>
 .about{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 10px rgba(17,24,39,.04)}
@@ -1243,5 +1244,125 @@ updateEarliest();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script src="photos.js?v=1" async onerror="var g=document.getElementById('gallery');if(g)g.style.display='none'"></script>
+<script>
+const WORKER_URL = "https://fullhome-whatsapp.fullhomedeepcleanings.workers.dev";
+const LOGIN_DURATION_MS = 24 * 60 * 60 * 1000; // 24 hours
+const CANCEL_LIMIT_MS = 6 * 60 * 60 * 1000;    // 6 hours before service
+
+// 1. Save customer login session after OTP verification
+function saveCustomerLogin(phone) {
+  const session = {
+    phone: phone,
+    loginTime: Date.now()
+  };
+  localStorage.setItem("fh_customer_session", JSON.stringify(session));
+  checkLoginAndShowBooking();
+}
+
+// 2. Save new booking after confirmation
+function saveNewBooking(name, service, date, time, phone, location) {
+  const booking = {
+    name,
+    service,
+    date,
+    time: time || "09:00",
+    phone,
+    location
+  };
+  localStorage.setItem("fh_latest_booking", JSON.stringify(booking));
+  checkLoginAndShowBooking();
+}
+
+// 3. Check if at least 6 hours remain before service
+function canCancelBooking(bookingDate, bookingTime) {
+  if (!bookingDate) return false;
+  const serviceDateTime = new Date(`${bookingDate}T${bookingTime || "09:00"}:00`).getTime();
+  const now = Date.now();
+  return (serviceDateTime - now) >= CANCEL_LIMIT_MS;
+}
+
+// 4. On page load: check 24-hour login and display My Booking card
+function checkLoginAndShowBooking() {
+  const sessionData = localStorage.getItem("fh_customer_session");
+  const bookingCard = document.getElementById("myBookingCard");
+
+  if (!sessionData) {
+    if (bookingCard) bookingCard.style.display = "none";
+    return;
+  }
+
+  const session = JSON.parse(sessionData);
+  const now = Date.now();
+
+  // Auto-logout after 24 hours
+  if (now - session.loginTime > LOGIN_DURATION_MS) {
+    localStorage.removeItem("fh_customer_session");
+    if (bookingCard) bookingCard.style.display = "none";
+    return;
+  }
+
+  // Show booking details
+  const bookingData = localStorage.getItem("fh_latest_booking");
+  if (bookingData && bookingCard) {
+    const booking = JSON.parse(bookingData);
+    const allowCancel = canCancelBooking(booking.date, booking.time);
+
+    bookingCard.style.display = "block";
+    bookingCard.innerHTML = `
+      <h3 style="margin-top:0;">My Booking</h3>
+      <p><strong>Name:</strong> ${booking.name}</p>
+      <p><strong>Service:</strong> ${booking.service}</p>
+      <p><strong>Date & Time:</strong> ${booking.date} at ${booking.time}</p>
+      <p><strong>Location:</strong> ${booking.location}</p>
+      ${allowCancel 
+        ? `<button onclick="cancelMyBooking()" style="background:#e53935;color:#fff;padding:10px 16px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;">Cancel Booking</button>
+           <p style="font-size:12px;color:#555;margin-top:6px;">*You can cancel online at least 6 hours before the scheduled service.</p>` 
+        : `<p style="color:#d32f2f;font-weight:bold;margin-bottom:4px;">Online cancellation window closed (less than 6 hours remaining).</p>
+           <p style="font-size:13px;margin-top:0;">For urgent changes, call or WhatsApp: <a href="https://wa.me/919908093964" style="color:#075e54;font-weight:bold;">9908093964</a></p>`
+      }
+    `;
+  } else if (bookingCard) {
+    bookingCard.style.display = "none";
+  }
+}
+
+// 5. Cancel booking and send WhatsApp alert
+async function cancelMyBooking() {
+  const bookingData = localStorage.getItem("fh_latest_booking");
+  if (!bookingData) return;
+
+  const booking = JSON.parse(bookingData);
+
+  if (!canCancelBooking(booking.date, booking.time)) {
+    alert("Cancellation is not allowed online less than 6 hours before service. Please contact 9908093964.");
+    checkLoginAndShowBooking();
+    return;
+  }
+
+  if (!confirm("Are you sure you want to cancel your booking?")) return;
+
+  try {
+    await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "cancel",
+        name: booking.name,
+        phone: booking.phone,
+        date: `${booking.date} ${booking.time}`
+      })
+    });
+
+    localStorage.removeItem("fh_latest_booking");
+    alert("Your booking has been cancelled successfully.");
+    checkLoginAndShowBooking();
+  } catch (error) {
+    alert("Something went wrong. Please try again or call 9908093964.");
+    console.error(error);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", checkLoginAndShowBooking);
+</script>
  </body>
 </html>
