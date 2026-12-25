@@ -1002,40 +1002,49 @@ function otpErr(err) {
 window.stepAuth = function () {
   var ph = $('sheetPhoneInput').value.replace(/\D/g, '');
   if (!/^[6-9]\d{9}$/.test(ph)) { toast('Enter a valid 10-digit mobile number.'); $('sheetPhoneInput').focus(); return; }
-  if (!FB_ENABLED) { window.userPhone = ph; finishAuth(); return; }
-  if (skipPhone && skipPhone === ph) { window.userPhone = ph; window.phoneVerified = false; finishAuth(); return; }
   var box = $('sheetOtpBlock'), btn = $('sheetContinueBtn');
-  if (box.classList.contains('hidden') || ph !== window.userPhone || !window.fbConfirm) {
-    window.userPhone = ph; window.fbConfirm = null;
-    authErr(''); btn.disabled = true; btn.textContent = 'Sending…';
-    withFirebase(function () {
-      try { if (!fbVerifier) fbVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' }); } catch (e) {}
-      firebase.auth().signInWithPhoneNumber('+91' + ph, fbVerifier).then(function (c) {
-        window.fbConfirm = c;
-        $('otpInfo').textContent = 'We sent a 6-digit code by SMS to +91 ' + ph + '.';
-        box.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Verify & Proceed';
-        $('sheetOtpInput').focus();
-      }).catch(function (err) {
-        resetVerifier(); btn.disabled = false; btn.textContent = 'Send code';
-        var msg = otpErr(err);
-        if (!(err && err.code === 'auth/invalid-phone-number')) { skipPhone = ph; btn.textContent = 'Continue without code'; msg += ' You can still continue. We will confirm your booking by call or WhatsApp.'; }
-        authErr(msg); toast('Could not send the SMS code. See the message below the number box.');
-      });
-    }, function () {
-      btn.disabled = false; skipPhone = ph; btn.textContent = 'Continue without code';
-      authErr('Could not load the SMS verification service. You can still continue. We will confirm your booking by call or WhatsApp.');
+
+  // Step 1: Send WhatsApp OTP
+  if (box.classList.contains('hidden') || ph !== window.userPhone) {
+    window.userPhone = ph;
+    var otp = Math.floor(100000 + Math.random() * 900000).toString();
+    sessionStorage.setItem('fh_pending_otp', otp);
+    authErr('');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    fetch('https://fullhome-whatsapp.fullhomedeepcleanings.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'otp', phone: ph, otp: otp })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('API Error');
+      $('otpInfo').textContent = 'We sent a 6-digit code on WhatsApp to +91 ' + ph + '.';
+      box.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Verify & Proceed';
+      if ($('sheetOtpInput')) $('sheetOtpInput').focus();
+    }).catch(function () {
+      authErr('Could not send WhatsApp OTP. Please try again or call +91 99080 93964.');
+      btn.disabled = false;
+      btn.textContent = 'Send code';
     });
     return;
   }
+
+  // Step 2: Verify WhatsApp OTP
   var code = $('sheetOtpInput').value.replace(/\D/g, '');
-  if (!/^\d{6}$/.test(code)) { toast('Enter the 6-digit code from the SMS.'); $('sheetOtpInput').focus(); return; }
-  btn.disabled = true; btn.textContent = 'Checking…';
-  window.fbConfirm.confirm(code).then(function () {
-    btn.disabled = false; btn.textContent = 'Verify & Proceed'; window.phoneVerified = true; finishAuth();
-  }).catch(function () {
-    btn.disabled = false; btn.textContent = 'Verify & Proceed'; authErr('Incorrect code. Please check the SMS and try again.');
-  });
+  if (!/^\d{6}$/.test(code)) { toast('Enter the 6-digit code from WhatsApp.'); $('sheetOtpInput').focus(); return; }
+  var savedOtp = sessionStorage.getItem('fh_pending_otp');
+  if (code === savedOtp) {
+    window.phoneVerified = true;
+    if (typeof saveCustomerLogin === 'function') saveCustomerLogin(ph);
+    finishAuth();
+  } else {
+    authErr('Incorrect code. Please check your WhatsApp and try again.');
+  }
 };
+
 window.logout = function () {
   window.isAuth = false; window.userPhone = ''; window.fbConfirm = null; skipPhone = ''; window.phoneVerified = false;
   try { if (fbReady) firebase.auth().signOut(); } catch (e) {}
