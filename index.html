@@ -1268,23 +1268,24 @@ updateEarliest();
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script src="photos.js?v=1" async onerror="var g=document.getElementById('gallery');if(g)g.style.display='none'"></script>
 <style>
-  #fhProfileBtn {
-    position: fixed;
-    top: 12px;
-    right: 1px;
-    z-index: 9998;
-    width: 40px;
-    height: 40px;
+   #fhProfileBtn {
+    position: relative;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: #ffffff;
     border: 1px solid #e0e0e0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    display: flex;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     padding: 0;
+    margin-left: 6px;
+    vertical-align: middle;
+    flex-shrink: 0;
   }
+
   #fhProfileBtn svg {
     width: 22px;
     height: 22px;
@@ -1506,7 +1507,10 @@ function checkLoginAndShowBooking() {
     profileBtn.setAttribute("aria-label", "My Profile");
     profileBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`;
     profileBtn.onclick = openProfileModal;
-    document.body.appendChild(profileBtn);
+        const header = document.querySelector("header") || document.body;
+    const rightGroup = header.querySelector("a, button:last-of-type")?.parentElement || header;
+    rightGroup.appendChild(profileBtn);
+
   }
 
   if (!modal) {
